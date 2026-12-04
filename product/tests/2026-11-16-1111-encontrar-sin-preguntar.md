@@ -165,6 +165,15 @@ no les saque a las casas el motivo para importar el paquete.
   agregar un profesional. Pasa con al menos 3 editores. Falla con 1
   editor o ninguno. Lo agregado en rubros que faltan (plomero, gasista,
   piletero) se registra aparte y no cuenta para el umbral.
+  - **Aclaración fijada el 2026-11-18, antes del recuento final (PM y IA de
+    acuerdo):** sólo cuentan como acción los profesionales de servicios
+    para la casa (los rubros de la precarga y los que faltan); agregar uno
+    de un rubro que falta cuenta como acción, y el conteo aparte de rubros
+    faltantes es un dato extra, no parte del umbral. Lo de otros rubros
+    (comida, ventas) se anota aparte y no suma. Motivo del caso que la
+    disparó: la planilla no tiene categorías preseteadas en "Rubro".
+    Servicio doméstico cuenta como servicio para la casa (decisión del PM,
+    2026-11-18, antes del recuento final).
 - **Decision rule:** continue si 3 o más editores tienen 2 acciones o más
   (sigue T3, y T2 si se llega a 10 profesionales con consentimiento) ·
   change si son 2, o si actúan sólo con Martín al lado (versión "ellos
