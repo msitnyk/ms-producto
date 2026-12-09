@@ -20,3 +20,5 @@ Thumbs.db
 *.tmp
 *.log
 ~$*
+# Salidas de pruebas con datos personales (teléfonos, nombres de vecinos)
+product/tests/materials/*/salida/

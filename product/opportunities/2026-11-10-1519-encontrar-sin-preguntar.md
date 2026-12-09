@@ -85,4 +85,5 @@ Evaluadas en `product/solutions/2026-11-13-1845-encontrar-sin-preguntar.md` (202
 - Mostrar quién recomendó a cada profesional ("recomendado por…") y en qué zona trabaja — **parked** (absorbida en A1; A2 y A3 lo incluyen como columna o en el nombre del contacto)
 - Señal privada en lugar de estrellas públicas — **parked** (absorbida en A1)
 - Vista sin login con nombre, rubro y zona — **parked** (absorbida en A1)
+- Segunda ronda (`product/solutions/2026-12-04-1639-encontrar-sin-preguntar.md`, 2026-12-04): directorio armado desde el chat (B1) — **chosen**; bot en el grupo (B2) — **discarded**; número automático (B3) y subgrupo de oficios (B4) — **parked**
 - Nuevas en la exploración: número de WhatsApp a pedido (A4) — **parked** (depende de una sola persona); paquete de contactos para la agenda (A3) — **chosen**; etiquetas en el grupo (A5) — **discarded**

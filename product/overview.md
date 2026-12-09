@@ -37,11 +37,31 @@ Hechos con su fuente. Lo que no tiene fuente va a creencias o a hipótesis.
 - 41 profesionales candidatos identificados a partir de los contactos
   compartidos en el chat, 3 confirmados para la demo —
   `materiales/candidatos-profesionales-interno.csv`.
+- Entre el 16-nov y el 1-dic de 2026 el grupo siguió recomendando por su
+  cuenta, fuera de las pruebas: un pedido de atmosférico (16-nov) se
+  respondió en 17 minutos con un profesional que no está en los 41 y con
+  contexto ("si no querés esperar a los de La Estrella, que te dan turno
+  para más adelante, este viene rápido"); una vecina que no era editora de
+  la planilla recomendó sin que nadie preguntara a una empleada doméstica,
+  contacto adjunto (1-dic; según el PM, lo hizo dos veces), y ese mismo día
+  otro vecino pidió un contacto de comida — mensajes del grupo pegados por
+  el PM el 2026-12-04 (real, observación, n chico). Es señal de que los
+  vecinos aportan en el chat y de que la oferta se renueva más rápido que
+  una lista armada a mano, no prueba de qué solución sirve.
+- Los dos editores que actuaron en la planilla precargada (T4) escribieron
+  reputación del profesional ("cumplidor, trabaja hasta los domingos";
+  "vienen en dos días como mucho"), no sólo el contacto —
+  `product/tests/2026-11-16-1111-encontrar-sin-preguntar.md` (real, n = 2).
 
 ## Restricciones y decisiones de diseño
 
 - **Restricción:** los datos de contacto de los profesionales no son públicos
   (protección de datos personales, Ley 25.326). Esto no se negocia.
+- **Restricción (decisión del PM, 2026-11-17, registrada el 2026-12-04):**
+  Martín no es el cargador ni quien atiende los pedidos de profesionales.
+  Ninguna solución puede depender de que él cargue, mantenga o responda.
+  Por esto A4 (número de WhatsApp a pedido) queda parked aunque se cumplió
+  su condición para volver.
 - **Decisión de diseño (hipótesis):** el acceso es con login de Google más un
   código de invitación del barrio compartido en el grupo. Agrega fricción que
   pega directo en la creencia 1; se mide el embudo clic en el link → registro →
@@ -149,7 +169,7 @@ Ordenadas por impacto × incertidumbre — la primera es la próxima a atacar.
    - **7b.** [feature: planilla-compartida] [value] La planilla se mantiene
      viva con editores además de Martín: al menos 3 personas además de Martín
      agregan o corrigen un profesional.
-     — weakened by `product/tests/2026-11-16-1111-encontrar-sin-preguntar.md` (2026-11-17)
+     — weakened by `product/tests/2026-11-16-1111-encontrar-sin-preguntar.md` (2026-11-17; recuento cerrado el 2026-12-04: con la planilla precargada, 1 de 6 editores llegó a 2 acciones en 48 h y otro a 1)
      - **Se refuta si:** sólo Martín la edita.
      - **Dato exacto:** historial de versiones por editor.
    - **Umbrales:** los de arriba son los del piloto de 8 semanas (paso
@@ -172,11 +192,38 @@ Ordenadas por impacto × incertidumbre — la primera es la próxima a atacar.
      - **Dato exacto:** consulta a las casas que contrataron en el período.
    - **Umbrales:** el primer paso lo fija `/design-solution-tests`.
 
-**Próxima a atacar: la creencia 7b** (que la planilla se mantenga con editores
-además de Martín), con la 8a (que importen el paquete de contactos) como
-contraste. Las creencias 1 y 6 quedaron
-debilitadas: el grupo recibe ~13 pedidos por año (unos 5 por temporada de
-noviembre a enero), demasiado pocos para medir adopción ahí. Antes de lanzar
-cualquiera de las dos pruebas: diseñarlas con `/design-solution-tests`,
-conseguir el consentimiento de los profesionales y cubrir los rubros más
-pedidos (piletero, plomero, gasista, atmosférico, cerrajero).
+9. Agregada el 2026-12-04 (`/explore-solutions`, segunda ronda). Solutions:
+   `product/solutions/2026-12-04-1639-encontrar-sin-preguntar.md` (B1).
+   - **9a.** [feature: directorio-desde-el-chat] [value] Cuando un vecino
+     necesita un profesional, abre el directorio armado desde el chat en vez
+     de preguntar en el grupo o ir a su agenda.
+     - **Se refuta si:** el umbral lo fija `/design-solution-tests`.
+   - **9b.** [feature: directorio-desde-el-chat] [feasibility] El proceso
+     automático arma desde el chat exportado un directorio correcto
+     (profesionales, rubros y frases de reputación bien atribuidas) sin
+     corrección manual.
+     - **Se refuta si:** el umbral lo fija `/design-solution-tests`.
+
+**Estado al 2026-12-04:** las pruebas de noviembre terminaron. A2
+(planilla compartida) quedó discarded: con la planilla vacía nadie cargó y
+con la precargada sólo 1 de 6 editores llegó al mínimo. A3 (paquete de
+contactos) sigue sin evidencia y 8a queda abierta. Las creencias 1 y 6
+siguen debilitadas: el grupo recibe ~13 pedidos por año y los contesta
+rápido, demasiado pocos para medir adopción ahí.
+
+**Lectura del PM, sin probar (2026-12-04):** lo que se pierde en el chat no
+es el contacto sino la reputación de cada profesional (lo que los vecinos
+dijeron de cómo trabaja). A favor: los que cargaron escribieron reputación,
+y en las entrevistas V6 espera ver un contacto recomendado 2 o 3 veces. En
+contra: sólo 1 de 10 hace trabajo extra para evaluar, lo negativo no se
+publica y una calificación pública expone a quien recomienda
+(`product/insights/2026-11-10-1510-entrevistas-evaluar-recomendar-contactos.md`,
+`product/insights/2026-11-10-1538-ricardo-ferraro-validacion-web.md`).
+
+**Próxima a atacar: la creencia 9a** (que abran la web cuando necesitan a
+alguien, en vez de preguntar en el grupo). Al 2026-12-09: la importación
+desde el chat funciona para contactos y rubros (T1); en el prototipo, 3 de
+8 vecinos puntuaron solos y 4 pidieron aviso (T2, change, confianza baja).
+El PM fijó el foco en encontrar rápido y dejó la reputación opcional.
+Requisito para probar la 9a: consentimiento de los profesionales para
+mostrar sus teléfonos (hoy 3 de 20).

@@ -175,8 +175,9 @@ Los umbrales finales los fija `/design-solution-tests`.
 - **A1 web-recomendaciones-firmadas — parked:** vuelve si la planilla muestra
   uso (la web es su versión a escala) o si la demo permite entrar sin código.
 - **A2 planilla-compartida — discarded (2026-11-17):** 0 de 6 editores
-  actuaron en dos versiones (vacía y precargada); resultado fijado por el PM
-  antes de las 48 h. Ver `product/tests/2026-11-16-1111-encontrar-sin-preguntar.md`.
+  actuaron con la planilla vacía; con la precargada, 1 de 6 llegó a 2
+  acciones dentro de las 48 h (umbral: 3). Resultado fijado por el PM antes
+  de las 48 h y confirmado por el recuento del 2026-12-04. Ver `product/tests/2026-11-16-1111-encontrar-sin-preguntar.md`.
 - **A4 whatsapp-a-pedido — parked:** depende de una sola persona para
   responder (decisión del PM, 2026-11-13). Vuelve si casi nadie abre la
   planilla, con un número compartido entre varios editores. 2026-11-17: la
@@ -203,3 +204,7 @@ Los umbrales finales los fija `/design-solution-tests`.
   acciones de 6 editores. Resultado fijado por el PM el mismo día del aviso
   (el diseño pedía 48 h). A4 no se reactiva (decisión del PM). A3 sigue en
   prueba sin evidencia de solución.
+- **2026-12-04 — T4 recuento cerrado:** dentro de las 48 h, Valentina 2
+  acciones, Sergio 1, el resto 0. Sigue failed por el umbral (3 editores con
+  2 o más). Los dos que actuaron escribieron reputación del profesional, no
+  sólo el contacto.

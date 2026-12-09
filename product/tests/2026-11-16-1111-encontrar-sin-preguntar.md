@@ -244,11 +244,33 @@ no les saque a las casas el motivo para importar el paquete.
   0 filas firmadas, 0 correcciones, 0 profesionales agregados. Se cerró el
   mismo día del aviso, antes de las 48 h por editor (decisión del PM; ver
   `product/corrections.md`).
+- **Actualización (recuento cerrado el 2026-12-04):** después del cierre
+  anticipado, dentro de las 48 h por editor, hubo actividad en la planilla
+  (exports del 2026-11-18 10:50 y 15:36, `precarga desde la web.xlsx`).
+  Con la aclaración de qué cuenta como acción fijada el 2026-11-18, antes
+  del recuento:
+  - **Valentina, 2 acciones, sola:** firmó la fila de Teófilo ("cumplidor,
+    trabaja hasta los domingos") y agregó a Cintia, doméstica ("excelente";
+    columnas invertidas, sin teléfono). Agregó además una fila de comida que
+    no cuenta.
+  - **Sergio, 1 acción:** agregó una fila que duplica a Petrica (columnas
+    invertidas, teléfono sin código de país; "no sé si es barato o caro,
+    vienen en dos días como mucho").
+  - **Los otros 4 editores:** 0.
+  - **Límite:** el historial posterior al 2026-11-18 15:36 y hasta el
+    vencimiento de las 48 h no se revisó (decisión del PM, 2026-12-04; ver
+    `product/corrections.md`).
+  - **Dato cualitativo:** los dos editores que actuaron escribieron
+    reputación (cómo trabaja, cuánto tarda), no sólo el contacto. Las
+    filas agregadas tienen errores de formato (columnas invertidas,
+    duplicado), consistentes con "Rubro" sin categorías preseteadas.
 - **Con quién y cuántos:** los mismos 6 editores de T1.
 - **Provenance:** real
-- **Result:** failed. Resultado fijado por el PM al cierre (2026-11-17), a
-  horas del aviso; el diseño pedía 48 h por editor y con 0 acciones a esa
-  altura correspondía `inconclusive`. Ver `product/corrections.md`.
+- **Result:** failed. Umbral: pasa con al menos 3 editores con 2 acciones o
+  más, falla con 1 o ninguno. Quedó 1 (Valentina). El resultado lo había
+  fijado el PM el 2026-11-17 a horas del aviso, con 0 acciones; el recuento
+  con los datos dentro de las 48 h lo confirma por la regla escrita antes de
+  correr (salvo lo no revisado después del 2026-11-18 15:36).
 - **Decision:** discard A2.
 
 ### T2
@@ -257,8 +279,10 @@ no les saque a las casas el motivo para importar el paquete.
 
 ## Decision
 
-**A2 planilla-compartida: discard.** 0 de 6 editores actuaron en dos
-versiones (vacía y precargada), con reacciones entusiastas. La planilla no
+**A2 planilla-compartida: discard.** En la planilla vacía (T1) nadie actuó;
+en la precargada (T4), 1 de 6 editores llegó a 2 acciones y otro a 1 dentro
+de las 48 h (recuento cerrado el 2026-12-04), con reacciones entusiastas de
+todos. La planilla no
 se sostiene sin que alguien la cargue. La regla de T4 reactivaba A4 (número
 de WhatsApp); el PM no la reactiva: no quiere ser quien carga o atiende los
 profesionales.

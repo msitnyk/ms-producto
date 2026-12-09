@@ -61,3 +61,23 @@
 - **AI proposed:** según la regla de T4, al descartarse A2 vuelve A4 (número de WhatsApp a pedido).
 - **Human decided:** no reactivar A4; queda parked.
 - **Why:** el PM no quiere quedar como el cargador de los profesionales.
+
+- **Artifact:** `product/tests/2026-11-16-1111-encontrar-sin-preguntar.md`, T4 (recuento final, 2026-12-04)
+- **AI proposed:** revisar el historial de versiones entre el 2026-11-18 15:36 y el vencimiento de las 48 h antes de cerrar el recuento.
+- **Human decided:** cerrar con los datos hasta el export del 2026-11-18 15:36 (Valentina 2, Sergio 1, resto 0). Resultado: failed por el umbral escrito antes de correr.
+- **Why:** retomar el proyecto sin volver sobre T4. Límite: lo editado después de las 15:36 del 18/11 no se contó; para cambiar el resultado harían falta 2 editores más con 2 acciones.
+
+- **Artifact:** `product/solutions/2026-12-04-1639-encontrar-sin-preguntar.md` (`/explore-solutions`, segunda ronda)
+- **AI proposed:** testing-several: B2 (bot en el grupo) como principal, por ser la única sin hábito nuevo, y B1 (directorio armado desde el chat) como contraste.
+- **Human decided:** chosen B1, a probar con un prototipo HTML. B2 discarded.
+- **Why:** los vecinos se van a asustar de un bot en el grupo y no escala a los vecinos del barrio. Límite: B1 depende de que los vecinos vayan a un lugar aparte del chat (7a), la creencia que la planilla nunca llegó a probar.
+
+- **Artifact:** `product/tests/2026-12-04-1700-encontrar-sin-preguntar.md`, T1 (2026-12-07)
+- **AI proposed:** repetir la extracción de reputaciones con inteligencia artificial (la versión con reglas falló en atribución) con los mismos umbrales.
+- **Human decided:** no importar reputaciones viejas. La web arranca con los 20 profesionales más compartidos en el chat, y los vecinos puntúan y comentan desde cero.
+- **Why:** prefiere empezar de cero con scoring de los vecinos. Límite: B1 pierde lo que la diferenciaba de la planilla precargada (que nadie tuviera que cargar la reputación); la web vuelve a depender de que los vecinos aporten (creencia 3), y en T4 sólo 1 de 6 editores lo hizo. Además, en las entrevistas lo negativo no se escribe (5 de 10 descartan en silencio), así que el "bajar" puede no tener señal.
+
+- **Artifact:** `product/overview.md`, restricción de datos de contacto (2026-12-09)
+- **AI proposed:** pedir el consentimiento a los 20 profesionales por WhatsApp antes de fijar la web (además verifica que los números sigan andando), mostrar sólo a los que digan que sí y sumar el código del barrio como capa extra.
+- **Human decided:** no pedir consentimientos; publicar los 20 con teléfono detrás de un código de acceso del barrio.
+- **Why:** son profesionales y es su trabajo; el código limita el acceso a los vecinos, que ya vieron esos números en el grupo. Límite: la IA no es abogada; según su lectura, la Ley 25.326 pide consentimiento para teléfonos aunque el acceso esté restringido (salvo los que el profesional publicitó él mismo). Implementado con los datos cifrados con el código, no con un candado de pantalla.

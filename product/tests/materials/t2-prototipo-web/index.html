@@ -1,0 +1,249 @@
+<title>Ofidi Los Sauces</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* Layout: una columna tipo app de teléfono; filtros arriba, tarjetas apiladas, ficha en hoja inferior */
+:root {
+  --bg: #f6f8f5;
+  --surface: #ffffff;
+  --fg: #18241c;
+  --muted: #5d6b61;
+  --line: #dde5de;
+  --accent: #2f6b46;
+  --accent-soft: #e3efe6;
+  --star: #c98a12;
+  --warn-bg: #fff6e0;
+  --warn-fg: #6b4a00;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Figtree", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121814; --surface: #1a221d; --fg: #e6efe8; --muted: #9fb0a4; --line: #2c3830;
+    --accent: #7cc497; --accent-soft: #223429; --star: #f0b443; --warn-bg: #2e2715; --warn-fg: #f0d58f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121814; --surface: #1a221d; --fg: #e6efe8; --muted: #9fb0a4; --line: #2c3830;
+  --accent: #7cc497; --accent-soft: #223429; --star: #f0b443; --warn-bg: #2e2715; --warn-fg: #f0d58f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 640px; margin: 0 auto; padding-block: 20px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 18px; }
+header { display: grid; gap: 4px; }
+.brand { font-family: var(--display); font-weight: 700; font-size: 1.9rem; letter-spacing: -0.02em; line-height: 1.1; text-wrap: balance; }
+.brand span { color: var(--accent); }
+.sub { color: var(--muted); max-width: 52ch; }
+.demo { background: var(--warn-bg); color: var(--warn-fg); border-radius: 10px; padding: 10px 12px; font-size: 0.86rem; }
+.search { width: 100%; font: inherit; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--fg); }
+.search:focus-visible, button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.chip { flex: none; font: inherit; font-size: 0.86rem; border: 1px solid var(--line); background: var(--surface); color: var(--fg); padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 0.86rem; color: var(--muted); }
+.sort { display: flex; gap: 6px; }
+.sort button { font: inherit; font-size: 0.82rem; background: none; border: 0; color: var(--muted); padding: 4px 6px; border-radius: 6px; cursor: pointer; }
+.sort button[aria-pressed="true"] { color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.list { display: grid; gap: 10px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; cursor: pointer; text-align: left; font: inherit; color: inherit; width: 100%; }
+.card:hover { border-color: var(--accent); }
+.name { font-family: var(--display); font-weight: 600; font-size: 1.08rem; min-width: 0; }
+.rubro { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); font-weight: 600; }
+.meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.84rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.score { grid-row: 1 / 3; grid-column: 2; text-align: right; font-variant-numeric: tabular-nums; }
+.score b { font-family: var(--display); font-size: 1.3rem; color: var(--star); }
+.score small { display: block; color: var(--muted); font-size: 0.75rem; }
+.empty { text-align: center; color: var(--muted); padding: 24px; }
+footer { color: var(--muted); font-size: 0.82rem; display: grid; gap: 4px; }
+/* hoja de detalle */
+.scrim { position: fixed; inset: 0; background: rgb(0 0 0 / 0.35); z-index: 20; }
+.sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 21; background: var(--surface); border-radius: 18px 18px 0 0; max-height: 88vh; overflow-y: auto; padding-block: 18px calc(24px + env(safe-area-inset-bottom, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.sheet-in { max-width: 640px; margin: 0 auto; display: grid; gap: 16px; }
+.sheet-head { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
+.close { font: inherit; border: 1px solid var(--line); background: none; color: var(--fg); border-radius: 999px; width: 36px; height: 36px; cursor: pointer; flex: none; }
+.phone { border: 1px dashed var(--line); border-radius: 12px; padding: 10px 12px; font-size: 0.88rem; color: var(--muted); }
+.section-t { font-family: var(--display); font-weight: 600; font-size: 1rem; }
+.stars { display: flex; gap: 6px; }
+.stars button { font-size: 1.9rem; line-height: 1; background: none; border: 0; cursor: pointer; color: var(--line); padding: 2px; }
+.stars button.on { color: var(--star); }
+textarea { width: 100%; min-height: 84px; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--fg); resize: vertical; }
+.primary { font: inherit; font-weight: 600; background: var(--accent); color: var(--surface); border: 0; border-radius: 12px; padding: 12px 16px; cursor: pointer; }
+.primary:disabled { opacity: 0.45; cursor: default; }
+.hint { font-size: 0.82rem; color: var(--muted); }
+.comments { display: grid; gap: 10px; }
+.comment { border-top: 1px solid var(--line); padding-top: 10px; display: grid; gap: 2px; }
+.comment-top { display: flex; justify-content: space-between; gap: 8px; font-size: 0.82rem; color: var(--muted); }
+.comment-top .st { color: var(--star); letter-spacing: 1px; }
+.report { font: inherit; font-size: 0.78rem; background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; justify-self: start; padding: 0; }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 999px; font-size: 0.88rem; z-index: 30; }
+@media (prefers-reduced-motion: no-preference) { .sheet { animation: up 0.18s ease-out; } @keyframes up { from { transform: translateY(24px); opacity: 0.6; } } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="brand">Ofidi <span>Los Sauces</span></div>
+    <p class="sub">Los profesionales que los vecinos ya se pasaron en el grupo. Puntuá a los que contrataste y dejá un comentario para el próximo.</p>
+  </header>
+  <div class="demo" role="note"><b>Prototipo.</b> Tus puntajes y comentarios quedan guardados sólo en este teléfono. Los teléfonos de los profesionales se muestran cuando cada uno dé su permiso.</div>
+  <input id="q" class="search" type="search" placeholder="Buscar: plomero, jardinero, Valenti…" aria-label="Buscar profesional o rubro">
+  <div class="chips" id="chips" role="group" aria-label="Filtrar por rubro"></div>
+  <div class="bar">
+    <span id="count"></span>
+    <div class="sort" role="group" aria-label="Ordenar">
+      <button id="s-pasados" aria-pressed="true">Más pasados</button>
+      <button id="s-puntaje" aria-pressed="false">Mejor puntuados</button>
+    </div>
+  </div>
+  <div class="list" id="list"></div>
+  <footer>
+    <span>Lista armada automáticamente con los 20 profesionales más compartidos en el grupo de WhatsApp del barrio (2019–2026). Los puntajes empiezan de cero.</span>
+    <span>Lo moderan 2 o 3 vecinos: sacan comentarios fuera de lugar y profesionales que ya no trabajan.</span>
+  </footer>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="d-name" hidden>
+  <div class="sheet-in">
+    <div class="sheet-head">
+      <div>
+        <div class="rubro" id="d-rubro"></div>
+        <div class="name" id="d-name" style="font-size:1.4rem"></div>
+        <div class="hint" id="d-meta"></div>
+      </div>
+      <button class="close" id="d-close" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="phone">📞 Teléfono: pendiente del permiso del profesional.</div>
+    <div>
+      <div class="section-t">¿Lo contrataste? Puntualo</div>
+      <div class="stars" id="d-stars" role="radiogroup" aria-label="Puntaje de 1 a 5"></div>
+    </div>
+    <textarea id="d-text" placeholder="Contá cómo te fue: si vino a tiempo, si cobró razonable, para qué trabajo te sirvió…" aria-label="Comentario"></textarea>
+    <button class="primary" id="d-save" disabled>Guardar puntaje</button>
+    <div>
+      <div class="section-t" id="d-ct">Comentarios de vecinos</div>
+      <div class="comments" id="d-comments"></div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const PROS = [
+  { id: "modesto", nombre: "Teófilo «Modesto»", rubro: "Jardinería", veces: 8, vecinos: 3, ultimo: 2025 },
+  { id: "valenti", nombre: "Valenti", rubro: "Cerrajería", veces: 7, vecinos: 3, ultimo: 2026 },
+  { id: "maurio", nombre: "Maurio", rubro: "Contenedores", veces: 4, vecinos: 3, ultimo: 2021 },
+  { id: "wilmar", nombre: "Wilmar", rubro: "Jardinería", veces: 4, vecinos: 3, ultimo: 2023 },
+  { id: "cristian", nombre: "Cristian", rubro: "Jardinería", veces: 4, vecinos: 3, ultimo: 2023 },
+  { id: "petrica", nombre: "Petrica", rubro: "Atmosférico", veces: 4, vecinos: 2, ultimo: 2025 },
+  { id: "estrella", nombre: "La Estrella", rubro: "Atmosférico", veces: 3, vecinos: 3, ultimo: 2026 },
+  { id: "rodriguez", nombre: "Contenedores Rodríguez", rubro: "Contenedores", veces: 3, vecinos: 3, ultimo: 2024 },
+  { id: "julio", nombre: "Cerrajería Julio", rubro: "Cerrajería", veces: 3, vecinos: 2, ultimo: 2026 },
+  { id: "maxi", nombre: "Maxi", rubro: "Plomería y piletas", veces: 3, vecinos: 2, ultimo: 2022 },
+  { id: "lalo", nombre: "Volquetes Lalo", rubro: "Volquetes", veces: 3, vecinos: 2, ultimo: 2026 },
+  { id: "juanjo", nombre: "Juanjo Herrajes", rubro: "Cerrajería", veces: 3, vecinos: 1, ultimo: 2026 },
+  { id: "lescano", nombre: "Luis Lescano", rubro: "Bombas", veces: 2, vecinos: 2, ultimo: 2026 },
+  { id: "eze", nombre: "Eze", rubro: "Lavadero", veces: 2, vecinos: 2, ultimo: 2023 },
+  { id: "cesar", nombre: "César", rubro: "Electricista", veces: 2, vecinos: 2, ultimo: 2020 },
+  { id: "antonio", nombre: "Antonio Reigembor", rubro: "Jardinería", veces: 2, vecinos: 2, ultimo: 2021 },
+  { id: "yos", nombre: "Yos", rubro: "Jardinería", veces: 2, vecinos: 2, ultimo: 2024 },
+  { id: "cristianpoda", nombre: "Cristian (poda)", rubro: "Jardinería", veces: 2, vecinos: 2, ultimo: 2023 },
+  { id: "jorge", nombre: "Jorge", rubro: "Plomería y piletas", veces: 2, vecinos: 2, ultimo: 2023 },
+  { id: "pablo", nombre: "Pablo", rubro: "Plomería y piletas", veces: 2, vecinos: 2, ultimo: 2024 },
+];
+const KEY = "ofidi-sauces-demo-v1";
+let store = {};
+try { store = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { store = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
+const reviews = (id) => store[id] || [];
+const avg = (id) => { const r = reviews(id); return r.length ? r.reduce((a, x) => a + x.stars, 0) / r.length : null; };
+
+let rubro = "Todos", sort = "pasados", q = "", open = null, pick = 0;
+const $ = (id) => document.getElementById(id);
+const norm = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+function renderChips() {
+  const rubros = ["Todos", ...[...new Set(PROS.map((p) => p.rubro))].sort()];
+  const box = $("chips"); box.textContent = "";
+  rubros.forEach((r) => {
+    const b = document.createElement("button");
+    b.className = "chip"; b.textContent = r; b.setAttribute("aria-pressed", r === rubro);
+    b.onclick = () => { rubro = r; renderChips(); renderList(); };
+    box.appendChild(b);
+  });
+}
+function renderList() {
+  let items = PROS.filter((p) => (rubro === "Todos" || p.rubro === rubro) && (!q || norm(p.nombre + " " + p.rubro).includes(norm(q))));
+  items.sort(sort === "pasados"
+    ? (a, b) => b.veces - a.veces || b.vecinos - a.vecinos
+    : (a, b) => (avg(b.id) ?? -1) - (avg(a.id) ?? -1) || b.veces - a.veces);
+  $("count").textContent = items.length + (items.length === 1 ? " profesional" : " profesionales");
+  const list = $("list"); list.textContent = "";
+  if (!items.length) { const e = document.createElement("div"); e.className = "empty"; e.textContent = "No hay nadie con ese nombre o rubro todavía."; list.appendChild(e); return; }
+  items.forEach((p) => {
+    const c = document.createElement("button"); c.className = "card";
+    const rb = document.createElement("div"); rb.className = "rubro"; rb.textContent = p.rubro;
+    const nm = document.createElement("div"); nm.className = "name"; nm.textContent = p.nombre;
+    const sc = document.createElement("div"); sc.className = "score";
+    const a = avg(p.id), n = reviews(p.id).length;
+    if (a === null) { sc.innerHTML = "<small>Sin puntajes<br>todavía</small>"; }
+    else { const b = document.createElement("b"); b.textContent = "★ " + a.toFixed(1); const s = document.createElement("small"); s.textContent = n + (n === 1 ? " puntaje" : " puntajes"); sc.append(b, s); }
+    const mt = document.createElement("div"); mt.className = "meta";
+    [ "Pasado " + p.veces + " veces en el grupo", "por " + p.vecinos + (p.vecinos === 1 ? " vecino" : " vecinos"), "último: " + p.ultimo ].forEach((t) => { const s = document.createElement("span"); s.textContent = t; mt.appendChild(s); });
+    c.append(rb, sc, nm, mt);
+    c.onclick = () => openSheet(p.id);
+    list.appendChild(c);
+  });
+}
+function renderStars() {
+  const box = $("d-stars"); box.textContent = "";
+  for (let i = 1; i <= 5; i++) {
+    const b = document.createElement("button"); b.textContent = "★"; b.className = i <= pick ? "on" : "";
+    b.setAttribute("role", "radio"); b.setAttribute("aria-checked", i === pick); b.setAttribute("aria-label", i + (i === 1 ? " estrella" : " estrellas"));
+    b.onclick = () => { pick = i; renderStars(); $("d-save").disabled = false; };
+    box.appendChild(b);
+  }
+}
+function renderComments() {
+  const r = reviews(open), box = $("d-comments"); box.textContent = "";
+  $("d-ct").textContent = r.length ? "Comentarios de vecinos (" + r.length + ")" : "Comentarios de vecinos";
+  if (!r.length) { const e = document.createElement("div"); e.className = "hint"; e.textContent = "Todavía nadie lo puntuó. Si lo contrataste, sé el primero."; box.appendChild(e); return; }
+  [...r].reverse().forEach((x, idx) => {
+    const d = document.createElement("div"); d.className = "comment";
+    const top = document.createElement("div"); top.className = "comment-top";
+    const st = document.createElement("span"); st.className = "st"; st.textContent = "★".repeat(x.stars) + "☆".repeat(5 - x.stars);
+    const dt = document.createElement("span"); dt.textContent = "Un vecino · " + x.fecha;
+    top.append(st, dt); d.appendChild(top);
+    if (x.texto) { const t = document.createElement("div"); t.textContent = x.texto; d.appendChild(t); }
+    const rep = document.createElement("button"); rep.className = "report"; rep.textContent = x.reportado ? "Reportado a los moderadores" : "Reportar comentario";
+    rep.disabled = !!x.reportado;
+    rep.onclick = () => { x.reportado = true; save(); renderComments(); toast("Les avisamos a los moderadores"); };
+    d.appendChild(rep); box.appendChild(d);
+  });
+}
+function openSheet(id) {
+  const p = PROS.find((x) => x.id === id); open = id; pick = 0;
+  $("d-rubro").textContent = p.rubro; $("d-name").textContent = p.nombre;
+  $("d-meta").textContent = "Pasado " + p.veces + " veces en el grupo por " + p.vecinos + (p.vecinos === 1 ? " vecino" : " vecinos") + " · último en " + p.ultimo;
+  $("d-text").value = ""; $("d-save").disabled = true;
+  renderStars(); renderComments();
+  $("scrim").hidden = false; $("sheet").hidden = false; $("d-close").focus();
+}
+function closeSheet() { $("scrim").hidden = true; $("sheet").hidden = true; open = null; renderList(); }
+function toast(t) { const el = $("toast"); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => (el.hidden = true), 2200); }
+
+$("d-save").onclick = () => {
+  if (!pick || !open) return;
+  const d = new Date();
+  (store[open] = store[open] || []).push({ stars: pick, texto: $("d-text").value.trim().slice(0, 600), fecha: d.toLocaleDateString("es-AR", { day: "numeric", month: "short" }) });
+  save(); pick = 0; $("d-text").value = ""; $("d-save").disabled = true; renderStars(); renderComments(); toast("Puntaje guardado");
+};
+$("d-close").onclick = closeSheet; $("scrim").onclick = closeSheet;
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && open) closeSheet(); });
+$("q").oninput = (e) => { q = e.target.value; renderList(); };
+$("s-pasados").onclick = () => { sort = "pasados"; $("s-pasados").setAttribute("aria-pressed", true); $("s-puntaje").setAttribute("aria-pressed", false); renderList(); };
+$("s-puntaje").onclick = () => { sort = "puntaje"; $("s-puntaje").setAttribute("aria-pressed", true); $("s-pasados").setAttribute("aria-pressed", false); renderList(); };
+renderChips(); renderList();
+</script>
