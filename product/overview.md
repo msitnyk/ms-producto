@@ -209,6 +209,13 @@ Ordenadas por impacto × incertidumbre — la primera es la próxima a atacar.
      spec `product/specs/2026-12-09-1702-directorio-desde-el-chat.md`)*
      - **Se refuta si:** vecinos que abrieron el link avisan que no
        pudieron entrar, o preguntan en el grupo después de abrirlo.
+     - 2026-12-11: el PM cuenta que a muchos vecinos no les funcionó el
+       código largo (`sauces-` y seis letras). Se cambió a "sauces", que
+       acepta mayúsculas, tildes, espacios y "Los" adelante. Señal real
+       pero sin conteo (cuántos, qué escribieron) y antes de T3: no mueve
+       la creencia; sirve para vigilarla en T3. Con "sauces" el código es
+       fácil de adivinar: protege poco, y lo que cuida los datos es el
+       permiso de cada profesional.
    - **9d.** [feature: directorio-desde-el-chat] [value] La mayoría de los
      teléfonos de la lista siguen andando: al menos 16 de 20 atienden o
      responden. *(ídem; varios se pasaron por última vez entre 2020 y

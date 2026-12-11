@@ -117,7 +117,15 @@ Orden: **T1 (9b, factibilidad) → T2 (9a, valor, a diseñar después de T1).**
   "manda a otro a la web". **Antes de fijar, también:** crear un link
   acortado con contador por ficha (20, uno por profesional; destino: el
   link de la web + `#p-{id}`, con los `id` de `plantilla.html`) y ponerlos
-  en ese botón. Hoy el botón copia el link directo, que no cuenta clics.
+  en ese botón. Los 20 destinos están en `links-ficha.csv` (2026-12-11):
+  el link corto de cada uno se pega ahí y `armar.js` lo pone en el botón;
+  la ficha que no tiene link corto sigue copiando el link directo, que no
+  cuenta clics. **Diseño (2026-12-11, antes de correr):** el PM eligió el
+  diseño de historias (`product/tests/materials/alternativa-historias/`).
+  `plantilla.html` ya está en ese diseño, con el código, los permisos y los
+  links cortos, y se publicó en el mismo link (versión 3, 2026-12-11). No
+  cambia lo que mide T3 (que abran la web), pero la web no se cambia
+  durante las 4 semanas; sólo se rearma para sumar permisos y links cortos.
 - **Material:** `product/tests/materials/t3-web-fijada/` (`plantilla.html`,
   `armar.js`; `index.html` publicado en
   https://claude.ai/artifact/4SN2jeSiZWwpxBkj4F9gUi). El código no está en

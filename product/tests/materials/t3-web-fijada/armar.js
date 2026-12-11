@@ -30,15 +30,33 @@ const conPermiso = new Set(permisosTxt.trim().split(/\r?\n/).slice(1)
   .map((l) => l.split(","))
   .filter((c) => (c[4] || "").trim().toLowerCase().startsWith("sí"))
   .map((c) => c[0].trim()));
+// Links cortos por ficha: columna 5 de links-ficha.csv (sólo https://)
+const cortos = new Map();
+const linksPath = path.join(here, "links-ficha.csv");
+if (fs.existsSync(linksPath)) {
+  fs.readFileSync(linksPath, "utf8").replace(/^﻿/, "").trim().split(/\r?\n/).slice(1).forEach((l) => {
+    const c = l.split(",");
+    let corto = (c[4] || "").trim();
+    if (!corto) return;
+    if (!/^https?:\/\//.test(corto)) corto = "https://" + corto; // bit.ly a veces lo muestra sin https://
+    corto = corto.replace(/^http:\/\//, "https://");
+    if (!/^https:\/\/\S+$/.test(corto)) throw new Error("link corto inválido para " + c[0] + ": " + corto);
+    cortos.set(c[0].trim(), corto);
+  });
+}
 const lista = pros.map((p) => {
   const d = dir.find((x) => x.nombre === ORIGEN[p.id]);
   if (!d) throw new Error("falta en el directorio: " + p.id);
-  return { ...p, tel: conPermiso.has(p.id) ? d.telefono : null };
+  return { ...p, tel: conPermiso.has(p.id) ? d.telefono : null, corto: cortos.get(p.id) || null };
 });
 console.log("Con permiso: " + lista.filter((p) => p.tel).length + " de " + lista.length);
+console.log("Con link corto: " + lista.filter((p) => p.corto).length + " de " + lista.length);
 
+// Normaliza el código igual que la página: sin tildes, mayúsculas, espacios ni "Los" adelante
+const normCode = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "").replace(/^(barrio)?(los)?/, "");
 const alphabet = "abcdefghjkmnpqrstuvwxyz23456789";
-const code = (codeArg || "sauces-" + Array.from(getRandomValues(new Uint8Array(6)), (b) => alphabet[b % alphabet.length]).join("")).trim().toLowerCase();
+const code = normCode(codeArg || "sauces-" + Array.from(getRandomValues(new Uint8Array(6)), (b) => alphabet[b % alphabet.length]).join(""));
+if (!code) throw new Error("el código quedó vacío");
 
 (async () => {
   const enc = new TextEncoder();
@@ -51,40 +69,6 @@ const code = (codeArg || "sauces-" + Array.from(getRandomValues(new Uint8Array(6
   const DATA = JSON.stringify({ salt: b64(salt), iv: b64(iv), ct: b64(ct), it: 310000 });
 
   html = html.replace(arr[0], "let PROS = [];\nconst DATA = " + DATA + ";");
-  html = html.replace(
-    "const p = PROS.find((x) => x.id === id); open = id; pick = 0;",
-    `const p = PROS.find((x) => x.id === id); open = id; pick = 0;
-  $("d-tel").textContent = p.tel || "Teléfono pendiente";
-  $("d-copy").hidden = !p.tel; $("d-wa").hidden = !p.tel;
-  if (p.tel) { let wa = p.tel.replace(/\\D/g, ""); if (!wa.startsWith("54")) wa = "549" + wa; $("d-wa").href = "https://wa.me/" + wa; }`
-  );
-  html = html.replace(
-    "renderChips(); renderList();\n</script>",
-    `$("d-copy").onclick = () => {
-  const t = $("d-tel").textContent;
-  try { navigator.clipboard.writeText(t).then(() => toast("Teléfono copiado"), () => selectTel()); } catch (e) { selectTel(); }
-};
-function selectTel() { const r = document.createRange(); r.selectNodeContents($("d-tel")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast("Teléfono seleccionado: copialo"); }
-const CODE_KEY = "ofidi-sauces-codigo";
-async function unlock(code) {
-  const dec = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
-  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(code.trim().toLowerCase()), "PBKDF2", false, ["deriveKey"]);
-  const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: dec(DATA.salt), iterations: DATA.it, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
-  const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: dec(DATA.iv) }, key, dec(DATA.ct));
-  PROS = JSON.parse(new TextDecoder().decode(plain));
-  $("gate").hidden = true; $("app").hidden = false;
-  renderChips(); renderList(); openFromHash();
-}
-$("gate").addEventListener("submit", async (e) => {
-  e.preventDefault(); $("err").hidden = true; $("go").disabled = true;
-  const c = $("code").value;
-  try { await unlock(c); try { localStorage.setItem(CODE_KEY, c); } catch (x) {} }
-  catch (x) { $("err").hidden = false; }
-  $("go").disabled = false;
-});
-(async () => { let c = null; try { c = localStorage.getItem(CODE_KEY); } catch (x) {} if (c) { try { await unlock(c); } catch (x) {} } })();
-</script>`
-  );
   if (html.includes("const PROS = [") || !html.includes("async function unlock")) throw new Error("reemplazo fallido");
   fs.writeFileSync(path.join(here, "index.html"), html);
   console.log("Listo: index.html con " + lista.length + " profesionales cifrados.");

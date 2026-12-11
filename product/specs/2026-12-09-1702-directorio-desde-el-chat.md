@@ -11,6 +11,12 @@ solutions tested: product/tests/2026-12-04-1700-encontrar-sin-preguntar.md
 > **Borrador.** Se escribió antes de que corra T3, la prueba de la creencia
 > que más riesgo tiene (que los vecinos abran la web cuando necesitan a
 > alguien). Se revisa cuando T3 termine.
+>
+> **Diseño (2026-12-11):** el PM eligió la alternativa "historias", más viva y
+> minimalista, en lugar del primer prototipo: rubros como historias,
+> WhatsApp desde la lista y "Me sirvió" en lugar de estrellas. Prototipo en
+> https://claude.ai/artifact/UTudv9u54ddJHTj6ALVN7y (fuente
+> `product/tests/materials/alternativa-historias/index.html`).
 
 ## Problema
 Cuando un vecino de Los Sauces necesita un profesional, lo que el grupo ya
@@ -43,14 +49,17 @@ Daniel Ocampo, desde su punto de vista:
    creencia 9a, no probada.)*
 3. La primera vez ingresa el código del barrio, que está en la descripción
    del grupo. Las siguientes entra directo.
-4. Toca el rubro (por ejemplo, Atmosférico) o lo busca por nombre. Ve los
-   profesionales que el grupo se pasó, cuántas veces y en qué año fue la
-   última.
-5. Elige uno, ve el teléfono y lo copia o le escribe por WhatsApp.
+4. Toca el círculo del rubro (por ejemplo, Atmosférico) y pasa los
+   profesionales de a uno, a pantalla completa: cuántas veces se lo pasó el
+   grupo y en qué año fue la última. O baja por la lista, o lo busca
+   ("pozo", "plomero").
+5. Toca "Escribirle por WhatsApp" ahí mismo, en la historia o en la fila de
+   la lista, sin abrir nada más.
 6. **Resultado:** tiene el contacto en menos de un minuto, sin haber
    escrito en el grupo y sin esperar a que alguien conteste.
-7. Opcional: después de contratarlo, si quiere, le pone estrellas y un
-   comentario para el próximo vecino.
+7. Opcional: después de contratarlo, si quiere, toca "Me sirvió" y deja un
+   comentario corto para el próximo vecino. Si lo va a volver a llamar, lo
+   guarda.
 
 ## Historias de usuario críticas
 
@@ -60,15 +69,21 @@ recomendó, ordenados por rubro, para encontrar uno sin preguntar en el
 grupo.
 
 Criterios de aceptación:
-- [ ] Después de ingresar el código, la web muestra la lista de
-  profesionales con su rubro.
-- [ ] Tocar un rubro deja sólo los profesionales de ese rubro.
-- [ ] Buscar por nombre o rubro (sin importar tildes ni mayúsculas) filtra
-  la lista mientras se escribe.
+- [ ] Después de ingresar el código, la web muestra arriba un círculo por
+  rubro y, debajo, la lista de profesionales ordenada por cuántas veces se
+  los pasó en el grupo.
+- [ ] El círculo de un rubro tiene aro de color si alguien de ese rubro se
+  recomendó en el grupo en el año más reciente de la lista (hoy 2026, dicho
+  con el número para que no cambie el 1 de enero), y aro gris si no.
+- [ ] Tocar un círculo abre la historia del rubro: un profesional por
+  pantalla; tocar a la derecha pasa al siguiente, a la izquierda vuelve, y
+  mantener apretado frena el avance. Al terminar un rubro sigue el próximo.
+- [ ] Buscar por nombre, rubro o palabra común ("plomero", "pozo",
+  "llave"), sin importar tildes ni mayúsculas, filtra mientras se escribe.
 - [ ] Cada profesional muestra cuántas veces se lo pasó en el grupo y el año
   de la última vez.
-- [ ] Si la búsqueda no encuentra a nadie, se ve un mensaje que lo dice (no
-  una pantalla vacía).
+- [ ] Si la búsqueda no encuentra a nadie, se ve un mensaje que lo dice y
+  sugiere buscar por rubro (no una pantalla vacía).
 
 Se basa en: `product/insights/2026-11-10-1510-entrevistas-evaluar-recomendar-contactos.md` (rodeo de agenda e historial; dolor de la repetición); T1 en el archivo de pruebas.
 
@@ -77,6 +92,8 @@ Como Daniel Ocampo, quiero copiar el teléfono o abrir un WhatsApp con el
 profesional desde la web, para contactarlo sin pasos de más.
 
 Criterios de aceptación:
+- [ ] Cada fila de la lista y cada pantalla de la historia tienen un botón
+  de WhatsApp: se contacta sin abrir la ficha.
 - [ ] La ficha de cada profesional muestra su teléfono como texto que se
   puede seleccionar.
 - [ ] El botón "Copiar" copia el número; si el teléfono no lo permite, lo
@@ -88,6 +105,8 @@ Criterios de aceptación:
   grupo, abre directamente la ficha de ese profesional (después del código
   la primera vez). *(Agregado el 2026-12-09 por la crítica de personas:
   que el que responde en el grupo mande la ficha en vez del número.)*
+- [ ] Un vecino puede guardar un profesional con el marcador; aparece en la
+  pestaña "Guardados" de su teléfono hasta que lo quite.
 
 Se basa en: el baseline (respuesta en minutos en el grupo, mediana de 3); la web tiene que ser más rápida que preguntar.
 
@@ -98,6 +117,10 @@ descripción del grupo, para que sólo los vecinos vean los teléfonos.
 Criterios de aceptación:
 - [ ] Sin el código, la web no muestra ningún nombre ni teléfono, ni
   siquiera en el código fuente de la página.
+- [ ] El código es una sola palabra fácil ("sauces") y se acepta con
+  mayúsculas, tildes, espacios o "Los" adelante ("Los Sauces" entra
+  igual). *(Cambiado el 2026-12-11: a muchos vecinos no les funcionó el
+  código largo.)*
 - [ ] Con un código incorrecto aparece "Ese código no es. Revisalo en la
   descripción del grupo."
 - [ ] Con el código correcto, la lista aparece y el teléfono lo recuerda
@@ -110,20 +133,24 @@ Criterios de aceptación:
 
 Se basa en: restricción de datos de contacto en `product/overview.md` (Ley 25.326); decisión del PM del 2026-12-09, después de la crítica de personas, de pedir permiso a los profesionales (`product/corrections.md`, `product/insights/2026-12-09-1710-critique-directorio-desde-el-chat.md`). El código queda como capa extra.
 
-### Dejar un puntaje, si quiere
-Como vecino que acaba de contratar a alguien de la lista, quiero ponerle
-estrellas y un comentario, para que el próximo vecino sepa cómo le fue. Es
-opcional.
+### Marcar que me sirvió, si quiere
+Como vecino que acaba de contratar a alguien de la lista, quiero marcar con
+un toque que me sirvió y, si tengo ganas, dejar un comentario corto, para
+que el próximo vecino sepa que funcionó. Es opcional.
 
 Criterios de aceptación:
-- [ ] Desde la ficha se puede poner de 1 a 5 estrellas y, si se quiere, un
-  comentario de hasta 600 caracteres.
-- [ ] No hace falta puntuar para ver el teléfono ni para usar la web.
-- [ ] El puntaje y el comentario se ven para los demás vecinos, sin el
+- [ ] Desde la ficha o desde la historia, un toque en el corazón marca "Me
+  sirvió"; tocar dos veces la foto de la ficha hace lo mismo. Otro toque en
+  el corazón lo desmarca.
+- [ ] Debajo se puede escribir un comentario de hasta 300 caracteres; el
+  botón "Publicar" se activa recién cuando hay texto.
+- [ ] No hace falta marcar ni comentar para ver el teléfono ni para usar la
+  web.
+- [ ] Los demás vecinos ven a cuántos les sirvió y los comentarios, sin el
   nombre de quien los dejó ("Un vecino").
 - [ ] Cada comentario tiene "Reportar", que avisa a los administradores.
 
-Se basa en: T2 (3 de 8 puntuaron solos; los que lo hicieron habían contratado hace poco) y `product/insights/2026-11-10-1538-ricardo-ferraro-validacion-web.md` (una nota pública expone a quien recomienda; por eso sin nombre).
+Se basa en: T2 (3 de 8 puntuaron solos con estrellas; los que lo hicieron habían contratado hace poco: por eso un gesto de un toque en lugar de 1 a 5 estrellas y un texto), la crítica de personas (`product/insights/2026-12-09-1710-critique-directorio-desde-el-chat.md`: bajar las estrellas) y `product/insights/2026-11-10-1538-ricardo-ferraro-validacion-web.md` (una nota pública expone a quien recomienda; por eso sin nombre).
 
 ### Moderar y mantener la lista al día
 Como Gabriela Montero, administradora, quiero sacar comentarios fuera de
@@ -163,13 +190,14 @@ Explorado en: `product/solutions/2026-12-04-1639-encontrar-sin-preguntar.md` (y 
 Probado en: `product/tests/2026-12-04-1700-encontrar-sin-preguntar.md`
 - T1 importación automática desde el chat — continue (real) · 9b: encuentra a los profesionales con su rubro (41 de 41); la importación de reputaciones quedó afuera por decisión del PM.
 - T2 prototipo mostrado a 8 vecinos — change (real, confianza baja, n=8) · creencia 3: 3 de 8 puntuaron solos; el PM dejó el puntaje como opcional.
-- T3 web fijada en el grupo — not run (en curso) · 9a.
+- T2 — result no longer applies: el 2026-12-11 la spec cambió 1 a 5 estrellas con texto por "Me sirvió" de un toque. T2 midió si puntuaban con estrellas; si los vecinos marcan "Me sirvió" queda sin probar para esta versión (se mide en el Nivel 3 del plan de exposición).
+- T3 web fijada en el grupo — not run (en curso) · 9a. La web de T3 se pasó al diseño de historias el 2026-12-11, en el mismo link y antes de fijarlo; no se cambia durante las 4 semanas, para que los clics no mezclen dos webs.
 - riskiest belief not tested (declared): 9a, que la abran cuando necesitan a alguien.
 
 ## Supuestos
 - [feature: directorio-desde-el-chat] [value] Cuando un vecino necesita un profesional, abre el directorio armado desde el chat en vez de preguntar en el grupo o ir a su agenda. *(creencia 9a; T3 en curso)*
 - [feature: directorio-desde-el-chat] [feasibility] El proceso automático arma desde el chat exportado un directorio correcto sin corrección manual. *(creencia 9b; para contactos y rubros, T1 continue)*
-- [product] [value] Los vecinos van a alimentar la base, no sólo consultarla. *(creencia 3; T2 change; ya no es condición, el puntaje es opcional)*
+- [product] [value] Los vecinos van a alimentar la base, no sólo consultarla. *(creencia 3; T2 change; ya no es condición, el puntaje es opcional; sin probar para "Me sirvió", la versión del 2026-12-11)*
 - [feature: directorio-desde-el-chat] [usability] Los vecinos entran con el código del barrio sin trabarse: el código no los hace volver a preguntar en el grupo. *(creencia 9c)*
 - [feature: directorio-desde-el-chat] [value] La mayoría de los teléfonos de la lista siguen andando: al menos 16 de 20 atienden o responden. *(creencia 9d)*
 - [feature: directorio-desde-el-chat] [feasibility] Reexportar el chat cada tanto mantiene la lista al día sin que nadie cargue a mano: lo hace un administrador en pocos minutos. — owner: PM *(creencia 9e)*

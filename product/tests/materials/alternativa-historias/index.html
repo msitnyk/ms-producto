@@ -1,0 +1,562 @@
+<title>Ofidi Historias</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: app de una columna estilo red social; historias por rubro arriba, lista mínima, perfil a pantalla completa, barra de pestañas abajo */
+:root {
+  --bg: #ffffff;
+  --surface: #f5f6f4;
+  --fg: #101211;
+  --muted: #6f7571;
+  --line: #e7eae7;
+  --ring-a: #2e9e62;  /* sauce */
+  --ring-b: #b9cf3a;  /* brote */
+  --ring-c: #f0a12c;  /* atardecer */
+  --heart: #e2364f;
+  --wa: #1f8f4e;
+  --t0: #e3f1e8; --t1: #f6ecd9; --t2: #e3ecf6; --t3: #f3e4ea;
+  --tf: #2a3a30;
+  --story-bg: #0c0f0d;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #000000; --surface: #121413; --fg: #f1f4f2; --muted: #9aa29d; --line: #262a28;
+    --heart: #ff5470; --wa: #3fc57a;
+    --t0: #1d3326; --t1: #3a3020; --t2: #1f2c3b; --t3: #3a2430; --tf: #e6eee9;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #000000; --surface: #121413; --fg: #f1f4f2; --muted: #9aa29d; --line: #262a28;
+  --heart: #ff5470; --wa: #3fc57a;
+  --t0: #1d3326; --t1: #3a3020; --t2: #1f2c3b; --t3: #3a2430; --tf: #e6eee9;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.45; -webkit-tap-highlight-color: transparent; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--ring-a); outline-offset: 2px; border-radius: 8px; }
+svg { display: block; }
+.gutter { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.col { max-width: 560px; margin: 0 auto; }
+
+/* barra superior */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); }
+.top-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 12px 10px; }
+.word { font-family: var(--display); font-weight: 800; font-size: 1.7rem; letter-spacing: -0.04em; line-height: 1; }
+.word small { font-family: var(--body); font-weight: 500; font-size: 0.8rem; letter-spacing: 0; color: var(--muted); margin-left: 6px; }
+.pill { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; }
+
+/* historias */
+.stories { display: flex; gap: 14px; overflow-x: auto; padding-block: 6px 12px; scrollbar-width: none; }
+.stories::-webkit-scrollbar { display: none; }
+.story { flex: none; display: grid; justify-items: center; gap: 6px; width: 72px; }
+.ring { width: 68px; height: 68px; border-radius: 50%; padding: 3px; background: var(--line); display: grid; }
+.ring.hot { background: conic-gradient(from 210deg, var(--ring-a), var(--ring-b), var(--ring-c), var(--ring-a)); }
+.ring-in { border-radius: 50%; background: var(--bg); padding: 3px; display: grid; }
+.disc { border-radius: 50%; display: grid; place-items: center; color: var(--tf); }
+.disc svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.story span { font-size: 0.74rem; color: var(--fg); max-width: 72px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tint0 { background: var(--t0); } .tint1 { background: var(--t1); } .tint2 { background: var(--t2); } .tint3 { background: var(--t3); }
+.legend { font-size: 0.76rem; color: var(--muted); display: flex; align-items: center; gap: 6px; padding-bottom: 8px; }
+.legend i { width: 12px; height: 12px; border-radius: 50%; background: conic-gradient(var(--ring-a), var(--ring-b), var(--ring-c), var(--ring-a)); flex: none; }
+
+/* lista */
+.sec { display: flex; justify-content: space-between; align-items: baseline; padding-block: 14px 4px; border-top: 1px solid var(--line); }
+.sec h2 { margin: 0; font-size: 0.95rem; font-weight: 700; }
+.sec span { font-size: 0.8rem; color: var(--muted); }
+.rows { display: grid; }
+.row { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 12px; padding-block: 10px; }
+.row-main { min-width: 0; text-align: left; display: grid; gap: 1px; }
+.row-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row-sub { font-size: 0.82rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.av { width: 50px; height: 50px; border-radius: 50%; padding: 2px; background: transparent; display: grid; }
+.av.hot { background: conic-gradient(from 210deg, var(--ring-a), var(--ring-b), var(--ring-c), var(--ring-a)); }
+.av > div { border-radius: 50%; background: var(--bg); padding: 2px; display: grid; }
+.ini { border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-weight: 600; color: var(--tf); font-size: 1rem; }
+.wa { display: inline-flex; align-items: center; gap: 6px; background: var(--wa); color: #fff; font-weight: 600; font-size: 0.84rem; border-radius: 10px; padding: 7px 12px; }
+.wa svg { width: 15px; height: 15px; fill: currentColor; }
+.icon-btn { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; }
+.icon-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.icon-btn.on svg { fill: currentColor; }
+.empty { color: var(--muted); text-align: center; padding: 40px 12px; display: grid; gap: 6px; justify-items: center; }
+.empty b { color: var(--fg); font-size: 1rem; }
+
+main { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+
+/* buscar */
+.searchbox { display: flex; align-items: center; gap: 8px; background: var(--surface); border-radius: 12px; padding: 10px 12px; margin-block: 6px 10px; }
+.searchbox svg { width: 18px; height: 18px; fill: none; stroke: var(--muted); stroke-width: 2; flex: none; }
+.searchbox input { flex: 1; min-width: 0; border: 0; background: none; font: inherit; color: var(--fg); outline: none; }
+.grid-r { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; padding-block: 6px 16px; }
+.tile { border-radius: 14px; padding: 14px; text-align: left; display: grid; gap: 18px; color: var(--tf); }
+.tile svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.tile b { font-size: 0.95rem; display: block; }
+.tile small { font-size: 0.78rem; opacity: 0.75; }
+
+/* pestañas */
+.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; background: var(--bg); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.tabs-in { display: grid; grid-template-columns: repeat(3, 1fr); }
+.tab { display: grid; justify-items: center; gap: 2px; padding-block: 8px 6px; color: var(--muted); font-size: 0.7rem; }
+.tab svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tab[aria-current="page"] { color: var(--fg); font-weight: 600; }
+.tab[aria-current="page"] svg { stroke-width: 2.4; }
+
+/* perfil */
+.panel { position: fixed; inset: 0; z-index: 20; background: var(--bg); overflow-y: auto; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.p-top { display: grid; grid-template-columns: 40px 1fr 40px; align-items: center; padding-block: 8px; position: sticky; top: 0; background: var(--bg); z-index: 1; }
+.p-top b { text-align: center; font-size: 1rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.p-head { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center; padding-block: 10px 12px; }
+.p-av { width: 92px; height: 92px; position: relative; }
+.p-av .ini { font-size: 2rem; }
+.burst { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; color: #fff; opacity: 0; }
+.burst svg { width: 54px; height: 54px; fill: currentColor; filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.35)); }
+.burst.go { animation: pop 0.8s ease-out; }
+@keyframes pop { 0% { opacity: 0; transform: scale(0.4); } 25% { opacity: 1; transform: scale(1.15); } 70% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1); } }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; }
+.stats b { display: block; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.stats span { font-size: 0.78rem; color: var(--muted); }
+.p-name { font-weight: 700; font-size: 1rem; }
+.p-bio { color: var(--muted); font-size: 0.88rem; }
+.p-acts { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; padding-block: 12px; }
+.btn { border-radius: 10px; padding: 9px 12px; font-weight: 600; font-size: 0.88rem; background: var(--surface); text-align: center; display: inline-flex; justify-content: center; align-items: center; gap: 6px; }
+.btn.wa-b { background: var(--wa); color: #fff; }
+.btn.wa-b svg { width: 16px; height: 16px; fill: currentColor; }
+.btn svg { width: 18px; height: 18px; }
+.tel { font-family: var(--display); font-weight: 600; font-size: 1.15rem; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; user-select: all; }
+.likebar { display: flex; align-items: center; gap: 10px; padding-block: 10px; border-top: 1px solid var(--line); }
+.likebar .icon-btn.on { color: var(--heart); }
+.likebar span { font-size: 0.88rem; }
+.comments { display: grid; gap: 12px; padding-block: 6px 12px; }
+.cm { font-size: 0.9rem; }
+.cm b { margin-right: 6px; }
+.cm small { display: block; color: var(--muted); font-size: 0.76rem; }
+.compose { display: flex; gap: 10px; align-items: center; border-top: 1px solid var(--line); padding-block: 12px; position: sticky; bottom: 0; background: var(--bg); }
+.compose input { flex: 1; min-width: 0; border: 0; background: none; font: inherit; color: var(--fg); outline: none; padding: 6px 0; }
+.compose button { color: var(--ring-a); font-weight: 700; }
+.compose button:disabled { opacity: 0.4; cursor: default; }
+.note { font-size: 0.76rem; color: var(--muted); padding-bottom: 6px; }
+
+/* historia a pantalla completa */
+.sv { position: fixed; inset: 0; z-index: 30; background: var(--story-bg); color: #f4f6f5; display: grid; touch-action: manipulation; user-select: none; }
+.sv-in { position: relative; max-width: 480px; width: 100%; margin: 0 auto; height: 100%; display: grid; grid-template-rows: auto 1fr auto; padding-top: calc(10px + env(safe-area-inset-top, 0px)); padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); padding-left: max(14px, env(safe-area-inset-left, 0px)); padding-right: max(14px, env(safe-area-inset-right, 0px)); overflow: hidden; }
+.sv-bg { position: absolute; inset: 0; opacity: 0.9; }
+.bars { position: relative; display: flex; gap: 4px; }
+.bar { flex: 1; height: 3px; border-radius: 2px; background: rgb(255 255 255 / 0.3); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: #fff; }
+.sv-head { position: relative; display: flex; align-items: center; gap: 10px; padding-block: 12px; }
+.sv-head .disc { width: 34px; height: 34px; }
+.sv-head .disc svg { width: 18px; height: 18px; }
+.sv-head b { font-size: 0.92rem; }
+.sv-head small { color: rgb(255 255 255 / 0.7); font-size: 0.8rem; }
+.sv-close { margin-left: auto; width: 40px; height: 40px; display: grid; place-items: center; }
+.sv-close svg { width: 24px; height: 24px; stroke: #fff; stroke-width: 2; fill: none; }
+.sv-body { position: relative; align-self: center; display: grid; gap: 14px; justify-items: start; padding-inline: 6px; }
+.sv-kicker { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: rgb(255 255 255 / 0.75); }
+.sv-name { font-family: var(--display); font-weight: 800; font-size: clamp(2.6rem, 11vw, 3.6rem); line-height: 0.95; letter-spacing: -0.03em; text-wrap: balance; margin: 0; }
+.sv-facts { display: flex; flex-wrap: wrap; gap: 8px; }
+.sv-facts span { background: rgb(255 255 255 / 0.14); border-radius: 999px; padding: 6px 12px; font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+.sv-quote { font-size: 0.95rem; color: rgb(255 255 255 / 0.85); max-width: 32ch; }
+.sv-foot { position: relative; display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: center; }
+.sv-foot .wa { justify-content: center; padding: 13px 16px; font-size: 0.95rem; border-radius: 999px; }
+.sv-round { width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.35); display: grid; place-items: center; }
+.sv-round svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sv-round.on svg { fill: #fff; }
+.sv-hint { position: relative; text-align: center; font-size: 0.74rem; color: rgb(255 255 255 / 0.55); padding-top: 10px; }
+.g0 { background: radial-gradient(120% 80% at 20% 10%, #2e9e62 0%, #123826 55%, #0c0f0d 100%); }
+.g1 { background: radial-gradient(120% 80% at 80% 10%, #c98516 0%, #4a3410 55%, #0c0f0d 100%); }
+.g2 { background: radial-gradient(120% 80% at 20% 15%, #2f6fb2 0%, #142a44 55%, #0c0f0d 100%); }
+.g3 { background: radial-gradient(120% 80% at 75% 15%, #b5476e 0%, #45192b 55%, #0c0f0d 100%); }
+
+/* ingreso */
+.gate { min-height: 100%; display: grid; place-items: center; padding-block: 40px; }
+.gate form { width: 100%; max-width: 340px; display: grid; gap: 14px; text-align: center; }
+.gate .word { font-size: 2.6rem; }
+.gate p { color: var(--muted); margin: 0; }
+.gate input { font: inherit; text-align: center; padding: 13px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }
+.gate button { background: var(--fg); color: var(--bg); font-weight: 700; border-radius: 12px; padding: 13px; }
+.gate small { color: var(--muted); font-size: 0.78rem; }
+
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(86px + env(safe-area-inset-bottom, 0px)); background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 999px; font-size: 0.86rem; z-index: 40; max-width: calc(100% - 32px); text-align: center; }
+@media (prefers-reduced-motion: reduce) { .burst.go { animation: none; } }
+</style>
+
+<div id="gate" class="gate gutter">
+  <form id="gate-form">
+    <div class="word">ofidi</div>
+    <p>Los profesionales que el grupo de Los Sauces ya se pasó.</p>
+    <label for="code" class="note" style="padding:0">Código del barrio (está en la descripción del grupo)</label>
+    <input id="code" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="sauces-…">
+    <button type="submit">Entrar</button>
+    <small>Prototipo: cualquier código sirve.</small>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header class="top gutter"><div class="col top-in">
+    <div class="word">ofidi<small>Los Sauces</small></div>
+    <span class="pill">Prototipo</span>
+  </div></header>
+  <main class="gutter"><div class="col">
+    <section id="v-home">
+      <div class="stories" id="stories" aria-label="Rubros"></div>
+      <div class="legend"><i></i>Aro de color: alguien de ese rubro se recomendó en el grupo este año</div>
+      <div class="sec"><h2>Más pasados en el grupo</h2><span id="home-count"></span></div>
+      <div class="rows" id="home-rows"></div>
+    </section>
+    <section id="v-search" hidden>
+      <label class="searchbox"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Plomero, cerrajero, un nombre…" aria-label="Buscar"></label>
+      <div id="search-out"></div>
+    </section>
+    <section id="v-saved" hidden>
+      <div class="sec" style="border-top:0"><h2>Guardados</h2><span>Sólo en tu teléfono</span></div>
+      <div class="rows" id="saved-rows"></div>
+    </section>
+  </div></main>
+  <nav class="tabs gutter" aria-label="Secciones"><div class="col tabs-in">
+    <button class="tab" data-tab="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Inicio</button>
+    <button class="tab" data-tab="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Buscar</button>
+    <button class="tab" data-tab="saved"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg>Guardados</button>
+  </div></nav>
+</div>
+
+<div class="panel" id="profile" role="dialog" aria-modal="true" aria-labelledby="p-title" hidden>
+  <div class="gutter"><div class="col">
+    <div class="p-top">
+      <button class="icon-btn" id="p-back" aria-label="Volver"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <b id="p-title"></b><span></span>
+    </div>
+    <div class="p-head">
+      <div class="p-av" id="p-av" title="Tocá dos veces si te sirvió"></div>
+      <div class="stats" id="p-stats"></div>
+    </div>
+    <div class="p-name" id="p-name"></div>
+    <div class="p-bio" id="p-bio"></div>
+    <div class="p-acts">
+      <button class="btn wa-b" id="p-wa"></button>
+      <button class="btn" id="p-copy">Copiar número</button>
+      <button class="btn" id="p-share" aria-label="Copiar link de esta ficha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg></button>
+    </div>
+    <div class="tel" id="p-tel"></div>
+    <div class="note">En el prototipo el número está oculto.</div>
+    <div class="likebar">
+      <button class="icon-btn" id="p-like" aria-pressed="false" aria-label="Me sirvió"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+      <span id="p-likes"></span>
+      <button class="icon-btn" id="p-save" aria-pressed="false" aria-label="Guardar" style="margin-left:auto"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button>
+    </div>
+    <div class="comments" id="p-comments"></div>
+    <form class="compose" id="p-compose">
+      <input id="p-text" maxlength="300" placeholder="Contá cómo te fue (opcional)…" aria-label="Comentario">
+      <button type="submit" id="p-send" disabled>Publicar</button>
+    </form>
+  </div></div>
+</div>
+
+<div class="sv" id="sv" role="dialog" aria-modal="true" aria-label="Historia del rubro" hidden>
+  <div class="sv-bg" id="sv-bg"></div>
+  <div class="sv-in" id="sv-stage">
+    <div>
+      <div class="bars" id="sv-bars"></div>
+      <div class="sv-head">
+        <div class="disc" id="sv-disc"></div>
+        <div><b id="sv-rubro"></b> <small id="sv-pos"></small></div>
+        <button class="sv-close" id="sv-close" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+    </div>
+    <div class="sv-body">
+      <div class="sv-kicker" id="sv-kicker"></div>
+      <h2 class="sv-name" id="sv-name"></h2>
+      <div class="sv-facts" id="sv-facts"></div>
+      <div class="sv-quote" id="sv-quote"></div>
+    </div>
+    <div>
+      <div class="sv-foot">
+        <button class="wa" id="sv-wa"></button>
+        <button class="sv-round" id="sv-like" aria-pressed="false" aria-label="Me sirvió"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+        <button class="sv-round" id="sv-more" aria-label="Ver perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button>
+      </div>
+      <div class="sv-hint">Tocá a los costados para pasar · mantené apretado para frenar</div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const PROS = [
+  { id: "modesto", nombre: "Teófilo «Modesto»", rubro: "Jardinería", veces: 8, vecinos: 3, ultimo: 2025 },
+  { id: "valenti", nombre: "Valenti", rubro: "Cerrajería", veces: 7, vecinos: 3, ultimo: 2026 },
+  { id: "maurio", nombre: "Maurio", rubro: "Contenedores", veces: 4, vecinos: 3, ultimo: 2021 },
+  { id: "wilmar", nombre: "Wilmar", rubro: "Jardinería", veces: 4, vecinos: 3, ultimo: 2023 },
+  { id: "cristian", nombre: "Cristian", rubro: "Jardinería", veces: 4, vecinos: 3, ultimo: 2023 },
+  { id: "petrica", nombre: "Petrica", rubro: "Atmosférico", veces: 4, vecinos: 2, ultimo: 2025 },
+  { id: "estrella", nombre: "La Estrella", rubro: "Atmosférico", veces: 3, vecinos: 3, ultimo: 2026 },
+  { id: "rodriguez", nombre: "Contenedores Rodríguez", rubro: "Contenedores", veces: 3, vecinos: 3, ultimo: 2024 },
+  { id: "julio", nombre: "Cerrajería Julio", rubro: "Cerrajería", veces: 3, vecinos: 2, ultimo: 2026 },
+  { id: "maxi", nombre: "Maxi", rubro: "Plomería y piletas", veces: 3, vecinos: 2, ultimo: 2022 },
+  { id: "lalo", nombre: "Volquetes Lalo", rubro: "Volquetes", veces: 3, vecinos: 2, ultimo: 2026 },
+  { id: "juanjo", nombre: "Juanjo Herrajes", rubro: "Cerrajería", veces: 3, vecinos: 1, ultimo: 2026 },
+  { id: "lescano", nombre: "Luis Lescano", rubro: "Bombas", veces: 2, vecinos: 2, ultimo: 2026 },
+  { id: "eze", nombre: "Eze", rubro: "Lavadero", veces: 2, vecinos: 2, ultimo: 2023 },
+  { id: "cesar", nombre: "César", rubro: "Electricista", veces: 2, vecinos: 2, ultimo: 2020 },
+  { id: "antonio", nombre: "Antonio Reigembor", rubro: "Jardinería", veces: 2, vecinos: 2, ultimo: 2021 },
+  { id: "yos", nombre: "Yos", rubro: "Jardinería", veces: 2, vecinos: 2, ultimo: 2024 },
+  { id: "cristianpoda", nombre: "Cristian (poda)", rubro: "Jardinería", veces: 2, vecinos: 2, ultimo: 2023 },
+  { id: "jorge", nombre: "Jorge", rubro: "Plomería y piletas", veces: 2, vecinos: 2, ultimo: 2023 },
+  { id: "pablo", nombre: "Pablo", rubro: "Plomería y piletas", veces: 2, vecinos: 2, ultimo: 2024 },
+];
+const ESTE_ANIO = 2026;
+const CORTO = { "Plomería y piletas": "Plomería" };
+const ICON = {
+  "Jardinería": '<path d="M5 19c0-8 6-14 14-14 0 8-6 14-14 14z"/><path d="M5 19l8-8"/>',
+  "Cerrajería": '<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/>',
+  "Contenedores": '<path d="M3 9h18l-2 10H5z"/><path d="M8 9V6h8v3"/>',
+  "Volquetes": '<path d="M2 16V8h11v8M13 11h4l3 3v2h-7"/><circle cx="6" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
+  "Atmosférico": '<rect x="2" y="7" width="12" height="8" rx="4"/><path d="M14 10h4l3 3v3h-7"/><circle cx="6" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
+  "Plomería y piletas": '<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',
+  "Bombas": '<circle cx="12" cy="12" r="8"/><path d="M12 12l4-3M12 4v2M4 12h2M18 12h2"/>',
+  "Lavadero": '<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M8 6h2"/>',
+  "Electricista": '<path d="M13 2L5 14h6l-1 8 8-12h-6z"/>',
+};
+const WA_SVG = '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>';
+
+const RUBROS = [...new Set(PROS.map((p) => p.rubro))]
+  .map((r) => ({ r, pros: PROS.filter((p) => p.rubro === r).sort((a, b) => b.ultimo - a.ultimo || b.veces - a.veces) }))
+  .sort((a, b) => (hotR(b.r) - hotR(a.r)) || b.pros.length - a.pros.length);
+function hotR(r) { return PROS.some((p) => p.rubro === r && p.ultimo === ESTE_ANIO) ? 1 : 0; }
+const tintOf = (r) => RUBROS.findIndex((x) => x.r === r) % 4;
+const $ = (id) => document.getElementById(id);
+const norm = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const initials = (n) => n.replace(/[«»()]/g, "").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+
+// estado por vecino (sólo en este teléfono)
+const KEY = "ofidi-historias-v1";
+let st = { likes: {}, saved: {}, comments: {} };
+try { st = Object.assign(st, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+
+function toast(t) { const e = $("toast"); e.textContent = t; e.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => (e.hidden = true), 2200); }
+function copy(text, ok) {
+  try { navigator.clipboard.writeText(text).then(() => toast(ok), () => toast(text)); } catch (e) { toast(text); }
+}
+function fakeWa() { toast("En la versión real, esto abre WhatsApp con su número"); }
+
+function avatar(p, size) {
+  const wrap = el("div", "av" + (p.ultimo === ESTE_ANIO ? " hot" : ""));
+  wrap.style.width = wrap.style.height = size + "px";
+  const mid = el("div"); const ini = el("div", "ini tint" + tintOf(p.rubro), initials(p.nombre));
+  mid.appendChild(ini); wrap.appendChild(mid); return wrap;
+}
+function row(p) {
+  const r = el("div", "row");
+  const a = avatar(p, 50);
+  const main = el("button", "row-main");
+  main.append(el("span", "row-name", p.nombre), el("span", "row-sub", (CORTO[p.rubro] || p.rubro) + " · pasado " + p.veces + " veces" + (p.ultimo === ESTE_ANIO ? " · este año" : "")));
+  main.onclick = () => openProfile(p.id); a.onclick = () => openProfile(p.id); a.style.cursor = "pointer";
+  const sv = el("button", "icon-btn" + (st.saved[p.id] ? " on" : ""));
+  sv.setAttribute("aria-label", st.saved[p.id] ? "Quitar de guardados" : "Guardar"); sv.setAttribute("aria-pressed", !!st.saved[p.id]);
+  sv.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg>';
+  sv.onclick = () => { toggleSave(p.id); };
+  const wa = el("button", "wa"); wa.innerHTML = WA_SVG; wa.append("Escribir"); wa.onclick = fakeWa;
+  r.append(a, main, sv, wa); return r;
+}
+function toggleSave(id) {
+  if (st.saved[id]) delete st.saved[id]; else st.saved[id] = 1;
+  persist(); toast(st.saved[id] ? "Guardado" : "Quitado de guardados"); renderAll();
+}
+
+function renderStories() {
+  const box = $("stories"); box.textContent = "";
+  RUBROS.forEach((x, i) => {
+    const b = el("button", "story"); b.setAttribute("aria-label", "Ver " + x.r + ": " + x.pros.length + (x.pros.length === 1 ? " profesional" : " profesionales"));
+    const ring = el("div", "ring" + (hotR(x.r) ? " hot" : "")); const inn = el("div", "ring-in");
+    const disc = el("div", "disc tint" + tintOf(x.r)); disc.innerHTML = '<svg viewBox="0 0 24 24">' + ICON[x.r] + "</svg>";
+    inn.appendChild(disc); ring.appendChild(inn); b.append(ring, el("span", null, CORTO[x.r] || x.r));
+    b.onclick = () => openStory(i, 0); box.appendChild(b);
+  });
+}
+function renderHome() {
+  const box = $("home-rows"); box.textContent = "";
+  [...PROS].sort((a, b) => b.veces - a.veces || b.ultimo - a.ultimo).forEach((p) => box.appendChild(row(p)));
+  $("home-count").textContent = PROS.length + " profesionales";
+}
+let q = "";
+function renderSearch() {
+  const out = $("search-out"); out.textContent = "";
+  if (!q.trim()) {
+    const g = el("div", "grid-r");
+    RUBROS.forEach((x, i) => {
+      const t = el("button", "tile tint" + tintOf(x.r)); t.innerHTML = '<svg viewBox="0 0 24 24">' + ICON[x.r] + "</svg>";
+      const d = el("div"); d.append(el("b", null, x.r), el("small", null, x.pros.length + (x.pros.length === 1 ? " profesional" : " profesionales")));
+      t.appendChild(d); t.onclick = () => openStory(i, 0); g.appendChild(t);
+    });
+    out.appendChild(g); return;
+  }
+  const n = norm(q.trim());
+  const res = PROS.filter((p) => norm(p.nombre + " " + p.rubro + " " + (SIN[p.rubro] || "")).includes(n));
+  if (!res.length) { const e = el("div", "empty"); e.append(el("b", null, "No hay nadie con eso todavía"), el("span", null, "Probá con el rubro: plomero, jardinero, cerrajero.")); out.appendChild(e); return; }
+  const rows = el("div", "rows"); res.forEach((p) => rows.appendChild(row(p))); out.appendChild(rows);
+}
+const SIN = { "Jardinería": "jardinero pasto corte poda", "Cerrajería": "cerrajero llave cerradura", "Plomería y piletas": "plomero pileta caño agua", "Atmosférico": "pozo camion desagote", "Electricista": "luz electricidad", "Volquetes": "volquete escombro", "Contenedores": "contenedor escombro volquete", "Bombas": "bomba agua sumergible", "Lavadero": "ropa lavado" };
+function renderSaved() {
+  const box = $("saved-rows"); box.textContent = "";
+  const list = PROS.filter((p) => st.saved[p.id]);
+  if (!list.length) { const e = el("div", "empty"); e.append(el("b", null, "Todavía no guardaste a nadie"), el("span", null, "Tocá el marcador al lado de un profesional para tenerlo a mano acá.")); box.appendChild(e); return; }
+  list.forEach((p) => box.appendChild(row(p)));
+}
+function renderAll() { renderHome(); renderSearch(); renderSaved(); if (openId) fillProfile(openId); }
+
+// pestañas
+document.querySelectorAll(".tab").forEach((t) => t.onclick = () => {
+  document.querySelectorAll(".tab").forEach((x) => x.removeAttribute("aria-current"));
+  t.setAttribute("aria-current", "page");
+  ["home", "search", "saved"].forEach((k) => $("v-" + k).hidden = k !== t.dataset.tab);
+  if (t.dataset.tab === "search") $("q").focus();
+  window.scrollTo(0, 0);
+});
+$("q").oninput = (e) => { q = e.target.value; renderSearch(); };
+
+// perfil
+let openId = null;
+function fillProfile(id) {
+  const p = PROS.find((x) => x.id === id);
+  $("p-title").textContent = p.nombre;
+  const av = $("p-av"); av.textContent = ""; const a = avatar(p, 92); a.querySelector(".ini").style.fontSize = "2rem";
+  const burst = el("div", "burst"); burst.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+  av.append(a, burst);
+  const s = $("p-stats"); s.textContent = "";
+  [[p.veces, "veces pasado"], [p.vecinos, p.vecinos === 1 ? "vecino" : "vecinos"], [p.ultimo, "último"]].forEach(([n, l]) => { const d = el("div"); d.append(el("b", null, n), el("span", null, l)); s.appendChild(d); });
+  $("p-name").textContent = p.nombre;
+  $("p-bio").textContent = p.rubro + " · recomendado en el grupo de WhatsApp de Los Sauces";
+  $("p-wa").innerHTML = WA_SVG; $("p-wa").append("WhatsApp");
+  $("p-tel").textContent = "221 ··· ····";
+  const liked = !!st.likes[id];
+  $("p-like").classList.toggle("on", liked); $("p-like").setAttribute("aria-pressed", liked);
+  $("p-likes").textContent = liked ? "Te sirvió · lo ven sólo vos en el prototipo" : "¿Te sirvió? Tocá el corazón";
+  const saved = !!st.saved[id];
+  $("p-save").classList.toggle("on", saved); $("p-save").setAttribute("aria-pressed", saved);
+  const cbox = $("p-comments"); cbox.textContent = "";
+  const cs = st.comments[id] || [];
+  if (!cs.length) cbox.appendChild(el("div", "note", "Todavía no hay comentarios. Si lo contrataste, contá cómo te fue."));
+  cs.slice().reverse().forEach((c) => { const d = el("div", "cm"); d.append(el("b", null, "Un vecino"), document.createTextNode(c.t), el("small", null, c.f)); cbox.appendChild(d); });
+}
+function openProfile(id) {
+  if (!PROS.some((p) => p.id === id)) return;
+  openId = id; fillProfile(id); $("p-text").value = ""; $("p-send").disabled = true;
+  $("profile").hidden = false; $("profile").scrollTop = 0; $("p-back").focus();
+  if (location.hash !== "#p-" + id) location.hash = "p-" + id;
+}
+function closeProfile() { $("profile").hidden = true; openId = null; if (location.hash) location.hash = ""; }
+$("p-back").onclick = closeProfile;
+$("p-wa").onclick = fakeWa;
+$("p-copy").onclick = () => toast("En la versión real, copia el número");
+$("p-share").onclick = () => { const p = PROS.find((x) => x.id === openId); copy(p.nombre + " (" + p.rubro + ") en la lista del barrio: " + location.href.split("#")[0] + "#p-" + p.id, "Link copiado: pegalo en el grupo"); };
+function like(id, force) {
+  const on = force === true ? true : !st.likes[id];
+  if (on) st.likes[id] = 1; else delete st.likes[id];
+  persist(); if (openId) fillProfile(openId);
+  return on;
+}
+$("p-like").onclick = () => like(openId);
+$("p-save").onclick = () => toggleSave(openId);
+let lastTap = 0;
+$("p-av").addEventListener("click", () => {
+  const now = Date.now();
+  if (now - lastTap < 350) { like(openId, true); const b = $("p-av").querySelector(".burst"); b.classList.remove("go"); void b.offsetWidth; b.classList.add("go"); lastTap = 0; }
+  else lastTap = now;
+});
+$("p-text").oninput = (e) => { $("p-send").disabled = !e.target.value.trim(); };
+$("p-compose").addEventListener("submit", (e) => {
+  e.preventDefault(); const t = $("p-text").value.trim(); if (!t || !openId) return;
+  (st.comments[openId] = st.comments[openId] || []).push({ t, f: new Date().toLocaleDateString("es-AR", { day: "numeric", month: "short" }) });
+  persist(); $("p-text").value = ""; $("p-send").disabled = true; fillProfile(openId); toast("Comentario publicado (sólo en tu teléfono)");
+});
+
+// historias
+const DUR = 6000;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let sv = { r: 0, i: 0, t0: 0, elapsed: 0, paused: false, raf: 0 };
+function openStory(r, i) {
+  sv.r = r; sv.i = i; $("sv").hidden = false; showFrame(); $("sv-close").focus();
+}
+function closeStory() { cancelAnimationFrame(sv.raf); $("sv").hidden = true; }
+function showFrame() {
+  const R = RUBROS[sv.r], p = R.pros[sv.i], k = tintOf(R.r);
+  $("sv-bg").className = "sv-bg g" + k;
+  const bars = $("sv-bars"); bars.textContent = "";
+  R.pros.forEach((_, j) => { const b = el("div", "bar"); const f = el("i"); f.style.width = j < sv.i ? "100%" : "0"; b.appendChild(f); bars.appendChild(b); });
+  const d = $("sv-disc"); d.className = "disc tint" + k; d.innerHTML = '<svg viewBox="0 0 24 24">' + ICON[R.r] + "</svg>";
+  $("sv-rubro").textContent = R.r; $("sv-pos").textContent = (sv.i + 1) + " de " + R.pros.length;
+  $("sv-kicker").textContent = p.ultimo === ESTE_ANIO ? "Recomendado este año" : "Recomendado en el grupo";
+  $("sv-name").textContent = p.nombre;
+  const f = $("sv-facts"); f.textContent = "";
+  ["Pasado " + p.veces + " veces", "por " + p.vecinos + (p.vecinos === 1 ? " vecino" : " vecinos"), "último en " + p.ultimo].forEach((t) => f.appendChild(el("span", null, t)));
+  const cs = st.comments[p.id] || [];
+  $("sv-quote").textContent = cs.length ? "“" + cs[cs.length - 1].t + "” · Un vecino" : "";
+  $("sv-wa").innerHTML = WA_SVG; $("sv-wa").append("Escribirle por WhatsApp");
+  $("sv-like").classList.toggle("on", !!st.likes[p.id]); $("sv-like").setAttribute("aria-pressed", !!st.likes[p.id]);
+  sv.elapsed = 0; sv.paused = false; sv.t0 = performance.now();
+  cancelAnimationFrame(sv.raf); if (!reduce) sv.raf = requestAnimationFrame(tick);
+}
+function tick(now) {
+  if (!sv.paused) {
+    const e = sv.elapsed + (now - sv.t0);
+    const fill = $("sv-bars").children[sv.i]?.firstChild;
+    if (fill) fill.style.width = Math.min(100, (e / DUR) * 100) + "%";
+    if (e >= DUR) { step(1); return; }
+  }
+  sv.raf = requestAnimationFrame(tick);
+}
+function pause() { if (sv.paused) return; sv.elapsed += performance.now() - sv.t0; sv.paused = true; }
+function resume() { if (!sv.paused) return; sv.t0 = performance.now(); sv.paused = false; }
+function step(d) {
+  const R = RUBROS[sv.r];
+  if (d > 0 && sv.i < R.pros.length - 1) sv.i++;
+  else if (d > 0) { if (sv.r < RUBROS.length - 1) { sv.r++; sv.i = 0; } else { closeStory(); return; } }
+  else if (sv.i > 0) sv.i--;
+  else if (sv.r > 0) { sv.r--; sv.i = RUBROS[sv.r].pros.length - 1; }
+  showFrame();
+}
+let downAt = 0, downX = 0;
+$("sv-stage").addEventListener("pointerdown", (e) => { if (e.target.closest("button")) return; downAt = Date.now(); downX = e.clientX; pause(); });
+$("sv-stage").addEventListener("pointerup", (e) => {
+  if (!downAt) return; const held = Date.now() - downAt; downAt = 0;
+  if (held < 250) { const r = $("sv-stage").getBoundingClientRect(); step(downX - r.left < r.width * 0.3 ? -1 : 1); } else resume();
+});
+$("sv-stage").addEventListener("pointercancel", () => { downAt = 0; resume(); });
+$("sv-close").onclick = closeStory;
+$("sv-wa").onclick = () => { pause(); fakeWa(); };
+$("sv-like").onclick = () => { const p = RUBROS[sv.r].pros[sv.i]; const on = like(p.id); $("sv-like").classList.toggle("on", on); $("sv-like").setAttribute("aria-pressed", on); if (on) toast("Te sirvió"); };
+$("sv-more").onclick = () => { const p = RUBROS[sv.r].pros[sv.i]; closeStory(); openProfile(p.id); };
+
+document.addEventListener("keydown", (e) => {
+  if (!$("sv").hidden) { if (e.key === "Escape") closeStory(); else if (e.key === "ArrowRight") step(1); else if (e.key === "ArrowLeft") step(-1); }
+  else if (!$("profile").hidden && e.key === "Escape") closeProfile();
+});
+
+// link directo a una ficha: #p-{id}
+function fromHash() {
+  const m = location.hash.match(/^#p-([a-z0-9-]+)$/);
+  if (m && m[1] !== openId) openProfile(m[1]);
+  else if (!m && openId) { $("profile").hidden = true; openId = null; }
+}
+window.addEventListener("hashchange", () => { if (!$("app").hidden) fromHash(); });
+
+// ingreso (prototipo: cualquier código)
+const CODE_KEY = "ofidi-historias-codigo";
+function enter() { $("gate").hidden = true; $("app").hidden = false; renderStories(); renderAll(); fromHash(); }
+$("gate-form").addEventListener("submit", (e) => {
+  e.preventDefault(); const c = $("code").value.trim();
+  if (!c) { $("code").focus(); toast("Escribí el código del barrio"); return; }
+  try { localStorage.setItem(CODE_KEY, c); } catch (x) {}
+  enter();
+});
+let had = null; try { had = localStorage.getItem(CODE_KEY); } catch (x) {}
+if (had) enter();
+</script>
