@@ -1,0 +1,48 @@
+---
+spec: product/specs/2026-12-09-1702-directorio-desde-el-chat.md
+feature: directorio-desde-el-chat
+---
+
+# Plan de exposición: Ofidi Los Sauces (`directorio-desde-el-chat`)
+
+**Hipótesis que resuelve** (de la especificación, textual): Creemos que los vecinos de Los Sauces van a abrir la web fijada en el grupo cuando necesiten un profesional, en vez de preguntar en el grupo, porque encuentran el contacto más rápido y sin exponerse a preguntar lo mismo otra vez. Estamos equivocados si, en las 4 semanas después de fijarla en temporada alta, el link tiene menos de 5 clics entre el día 4 y el día 28, o ningún vecino que no sea Martín manda a otro a la web.
+
+## Secuencia de creencias
+1. Los vecinos abren la web cuando necesitan a alguien, en vez de preguntar en el grupo (creencia 9a). Si no se sostiene, las siguientes no importan.
+2. Los vecinos que contrataron a alguien de la lista dejan un puntaje cuando ven que otros vecinos también puntúan (creencia 3, ahora opcional).
+3. Los vecinos siguen volviendo a la web pasado el primer mes, porque encuentran también lo que se recomendó hace poco en el grupo.
+
+## Nivel 1: La lista fijada en el grupo
+- **Qué se revela:** la web con el código del barrio, los 20 profesionales más compartidos, filtros por rubro, buscador, teléfono con "Copiar" y "WhatsApp"; link fijado en el grupo y en su descripción. El puntaje existe pero sólo se guarda en el teléfono de cada vecino. Siguen sin revelarse: puntajes compartidos, moderación y actualización desde el chat.
+- **Creencia:** cuando un vecino necesita un profesional, abre la web en vez de preguntar en el grupo.
+- **Audiencia:** el grupo de WhatsApp de Los Sauces (44 casas).
+- **Duración:** 4 semanas desde que se fija, en temporada alta (es T3 en `product/tests/2026-12-04-1700-encontrar-sin-preguntar.md`).
+- **Validación:** **Avanzar si:** 15 clics o más entre el día 4 y el 28, y al menos un vecino que no es Martín manda a otro a la web. **Detenerse si:** menos de 5 clics en ese período.
+
+## Nivel 2: Puntajes y comentarios que ven todos
+- **Qué se revela:** todo lo del Nivel 1, y además puntajes y comentarios visibles para todos los vecinos, sin el nombre de quien los deja ("Un vecino"); ordenar por mejor puntuados con datos reales; "Reportar" en cada comentario.
+- **Creencia:** los vecinos que contrataron a alguien de la lista dejan su puntaje cuando ven que otros vecinos también lo hacen.
+- **Audiencia:** el mismo grupo.
+- **Duración:** 3 semanas.
+- **Validación:** **Avanzar si:** al menos 4 casas distintas dejan un puntaje. **Detenerse si:** 1 casa o ninguna; el puntaje se saca o queda en segundo plano y la web sigue sólo como lista.
+
+## Nivel 3: La lista que se actualiza sola
+- **Qué se revela:** todo lo anterior, y además los profesionales que se recomiendan en el grupo aparecen en la web al reexportar el chat, marcados como "Nuevo"; los 2 o 3 administradores pueden borrar comentarios reportados y dar de baja profesionales.
+- **Creencia:** los vecinos siguen volviendo a la web pasado el primer mes, porque encuentran también lo que se recomendó hace poco.
+- **Audiencia:** el mismo grupo.
+- **Duración:** 3 semanas, con al menos una reexportación del chat en ese tiempo.
+- **Validación:** **Avanzar si:** al menos 10 clics en el período y al menos un pedido del grupo resuelto con un profesional que entró por la reexportación. **Detenerse si:** menos de 3 clics; fue curiosidad del primer mes y el grupo volvió a su costumbre.
+
+## Mecanismo de revelación
+Se recomienda **incremental**: publicar cada nivel cuando está listo, sin interruptores. Motivo: los tres niveles tienen la misma audiencia (el grupo entero) y la web es una página que se vuelve a publicar en el mismo link; ningún nivel necesita mostrar algo a una parte del barrio y no al resto. La decisión final es de quien construya la web.
+
+## Validaciones en paralelo
+- **Permiso de los profesionales (condición previa del Nivel 1):** pedir permiso a los 20 por WhatsApp antes de fijar el link; sólo se muestra el teléfono de los que dicen que sí. Decisión del PM del 2026-12-09, después de la crítica de personas.
+- **Teléfonos vigentes (creencia 9d):** el pedido de permiso sirve también para ver qué números siguen andando. Si responden menos de 16, el Nivel 1 puede fallar por eso y no por la idea.
+- **Reexportación (creencia 9e):** medir cuánto tarda una reexportación de punta a punta antes del Nivel 3.
+
+## Preguntas abiertas para el equipo de producto
+- Los puntajes compartidos del Nivel 2 necesitan una web con base de datos: la página actual no puede guardarlos para todos, porque los vecinos no tienen cuenta en claude.ai. ¿Quién la construye y dónde se aloja?
+- Hay pocos pedidos (unos 13 por año, unos 5 por temporada), y el Nivel 3 cae en febrero, fuera de la temporada alta. ¿Se acepta medir con tan poco volumen o se estira la duración?
+- ¿Quiénes son los 2 o 3 administradores? ¿Gabriela, como administradora del grupo, acepta el rol?
+- ¿El código se cambia cada tanto? Si se cambia, todos los vecinos lo vuelven a ingresar.

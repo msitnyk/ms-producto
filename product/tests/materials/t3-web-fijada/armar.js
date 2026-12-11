@@ -24,11 +24,18 @@ const arr = html.match(/const PROS = (\[[\s\S]*?\n\]);/);
 if (!arr) throw new Error("no encontré PROS en la plantilla");
 const pros = eval(arr[1]);
 const dir = JSON.parse(fs.readFileSync(dirJson, "utf8"));
+// Permisos: sólo se incluye el teléfono de quien respondió "sí" en permisos.csv
+const permisosTxt = fs.readFileSync(path.join(here, "permisos.csv"), "utf8").replace(/^﻿/, "");
+const conPermiso = new Set(permisosTxt.trim().split(/\r?\n/).slice(1)
+  .map((l) => l.split(","))
+  .filter((c) => (c[4] || "").trim().toLowerCase().startsWith("sí"))
+  .map((c) => c[0].trim()));
 const lista = pros.map((p) => {
   const d = dir.find((x) => x.nombre === ORIGEN[p.id]);
   if (!d) throw new Error("falta en el directorio: " + p.id);
-  return { ...p, tel: d.telefono };
+  return { ...p, tel: conPermiso.has(p.id) ? d.telefono : null };
 });
+console.log("Con permiso: " + lista.filter((p) => p.tel).length + " de " + lista.length);
 
 const alphabet = "abcdefghjkmnpqrstuvwxyz23456789";
 const code = (codeArg || "sauces-" + Array.from(getRandomValues(new Uint8Array(6)), (b) => alphabet[b % alphabet.length]).join("")).trim().toLowerCase();
@@ -47,9 +54,9 @@ const code = (codeArg || "sauces-" + Array.from(getRandomValues(new Uint8Array(6
   html = html.replace(
     "const p = PROS.find((x) => x.id === id); open = id; pick = 0;",
     `const p = PROS.find((x) => x.id === id); open = id; pick = 0;
-  $("d-tel").textContent = p.tel;
-  let wa = p.tel.replace(/\\D/g, ""); if (!wa.startsWith("54")) wa = "549" + wa;
-  $("d-wa").href = "https://wa.me/" + wa;`
+  $("d-tel").textContent = p.tel || "Teléfono pendiente";
+  $("d-copy").hidden = !p.tel; $("d-wa").hidden = !p.tel;
+  if (p.tel) { let wa = p.tel.replace(/\\D/g, ""); if (!wa.startsWith("54")) wa = "549" + wa; $("d-wa").href = "https://wa.me/" + wa; }`
   );
   html = html.replace(
     "renderChips(); renderList();\n</script>",
@@ -66,7 +73,7 @@ async function unlock(code) {
   const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: dec(DATA.iv) }, key, dec(DATA.ct));
   PROS = JSON.parse(new TextDecoder().decode(plain));
   $("gate").hidden = true; $("app").hidden = false;
-  renderChips(); renderList();
+  renderChips(); renderList(); openFromHash();
 }
 $("gate").addEventListener("submit", async (e) => {
   e.preventDefault(); $("err").hidden = true; $("go").disabled = true;

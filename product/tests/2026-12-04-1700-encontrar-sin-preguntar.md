@@ -106,10 +106,16 @@ Orden: **T1 (9b, factibilidad) → T2 (9a, valor, a diseñar después de T1).**
   responde "fijate en la web". Se anota cada pedido del período y quién
   respondió con la web.
 - **With whom:** el grupo de Los Sauces (44 casas).
-- **Material needed:** la web con los 20 profesionales más compartidos y
-  teléfono, detrás del código del barrio (datos cifrados con el código;
-  decisión del PM sobre consentimiento, ver `product/corrections.md`);
-  link acortado con estadísticas; hoja de pedidos.
+- **Material needed:** la web con los 20 profesionales más compartidos,
+  detrás del código del barrio (datos cifrados con el código), con
+  teléfono sólo de los que dieron permiso (decisión del PM del 2026-12-09,
+  ver `product/corrections.md`); link acortado con estadísticas; hoja de
+  pedidos. **Antes de fijar:** pedir permiso a los 20
+  (`permisos.csv`, `mensaje-permiso.md`). La web tiene además "Copiar
+  link de esta ficha" (agregado el 2026-12-09, antes de correr): esos links
+  van directo a la web, no pasan por el link acortado, así que no suman
+  clics; un link de ficha pegado en el grupo por un vecino que no es Martín
+  cuenta como "manda a otro a la web".
 - **Material:** `product/tests/materials/t3-web-fijada/` (`plantilla.html`,
   `armar.js`; `index.html` publicado en
   https://claude.ai/artifact/4SN2jeSiZWwpxBkj4F9gUi). El código no está en

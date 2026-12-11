@@ -81,3 +81,8 @@
 - **AI proposed:** pedir el consentimiento a los 20 profesionales por WhatsApp antes de fijar la web (además verifica que los números sigan andando), mostrar sólo a los que digan que sí y sumar el código del barrio como capa extra.
 - **Human decided:** no pedir consentimientos; publicar los 20 con teléfono detrás de un código de acceso del barrio.
 - **Why:** son profesionales y es su trabajo; el código limita el acceso a los vecinos, que ya vieron esos números en el grupo. Límite: la IA no es abogada; según su lectura, la Ley 25.326 pide consentimiento para teléfonos aunque el acceso esté restringido (salvo los que el profesional publicitó él mismo). Implementado con los datos cifrados con el código, no con un candado de pantalla.
+
+- **Artifact:** `product/specs/2026-12-09-1702-directorio-desde-el-chat.md` y T3 (2026-12-09, después de la crítica de personas)
+- **AI proposed:** (crítica) pedir permiso a los profesionales antes de fijar el link; Gabriela (administradora del grupo, tertiary) condicionaba su respaldo a eso y Teófilo (profesional) pedía que le pregunten.
+- **Human decided:** pedir permiso a los 20 profesionales; mostrar sólo el teléfono de los que digan que sí; el código queda como capa extra. Revierte la decisión de la mañana (código en vez de consentimiento). La creencia 9f queda retirada.
+- **Why:** la crítica mostró que sin permiso la administradora del grupo no fijaría el link.

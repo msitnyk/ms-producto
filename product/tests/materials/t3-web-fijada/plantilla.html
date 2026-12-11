@@ -141,6 +141,7 @@ textarea { width: 100%; min-height: 84px; font: inherit; padding: 10px 12px; bor
         <a class="ghost" id="d-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
       </span>
     </div>
+    <button class="ghost" id="d-share" type="button" style="justify-self:start">Copiar link de esta ficha para mandar en el grupo</button>
     <div>
       <div class="section-t">Opcional: ¿lo contrataste? Puntualo</div>
       <div class="stars" id="d-stars" role="radiogroup" aria-label="Puntaje de 1 a 5"></div>
@@ -255,8 +256,22 @@ function openSheet(id) {
   $("d-text").value = ""; $("d-save").disabled = true;
   renderStars(); renderComments();
   $("scrim").hidden = false; $("sheet").hidden = false; $("d-close").focus();
+  if (location.hash !== "#p-" + id) location.hash = "p-" + id;
 }
-function closeSheet() { $("scrim").hidden = true; $("sheet").hidden = true; open = null; renderList(); }
+function closeSheet() { $("scrim").hidden = true; $("sheet").hidden = true; open = null; if (location.hash) location.hash = ""; renderList(); }
+// Link directo a una ficha: #p-{id}
+const LINK = "https://claude.ai/artifact/4SN2jeSiZWwpxBkj4F9gUi";
+function openFromHash() {
+  const m = location.hash.match(/^#p-([a-z0-9-]+)$/);
+  if (m && PROS.some((x) => x.id === m[1]) && open !== m[1]) openSheet(m[1]);
+  else if (!m && open) { $("scrim").hidden = true; $("sheet").hidden = true; open = null; renderList(); }
+}
+window.addEventListener("hashchange", openFromHash);
+$("d-share").onclick = () => {
+  const p = PROS.find((x) => x.id === open); if (!p) return;
+  const txt = p.nombre + " (" + p.rubro + ") en la lista del barrio: " + LINK + "#p-" + p.id;
+  try { navigator.clipboard.writeText(txt).then(() => toast("Link copiado: pegalo en el grupo"), () => toast(txt)); } catch (e) { toast(txt); }
+};
 function toast(t) { const el = $("toast"); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => (el.hidden = true), 2200); }
 
 $("d-save").onclick = () => {

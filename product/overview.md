@@ -203,6 +203,30 @@ Ordenadas por impacto × incertidumbre — la primera es la próxima a atacar.
      (profesionales, rubros y frases de reputación bien atribuidas) sin
      corrección manual.
      - **Se refuta si:** el umbral lo fija `/design-solution-tests`.
+   - **9c.** [feature: directorio-desde-el-chat] [usability] Los vecinos
+     entran con el código del barrio sin trabarse: el código no los hace
+     volver a preguntar en el grupo. *(registrada el 2026-12-09 desde la
+     spec `product/specs/2026-12-09-1702-directorio-desde-el-chat.md`)*
+     - **Se refuta si:** vecinos que abrieron el link avisan que no
+       pudieron entrar, o preguntan en el grupo después de abrirlo.
+   - **9d.** [feature: directorio-desde-el-chat] [value] La mayoría de los
+     teléfonos de la lista siguen andando: al menos 16 de 20 atienden o
+     responden. *(ídem; varios se pasaron por última vez entre 2020 y
+     2022)*
+     - **Se refuta si:** menos de 16 de 20 atienden o responden.
+   - **9e.** [feature: directorio-desde-el-chat] [feasibility] Reexportar
+     el chat cada tanto mantiene la lista al día sin que nadie cargue a
+     mano: lo hace un administrador en pocos minutos. — owner: PM *(ídem)*
+     - **Se refuta si:** actualizar la lista exige corregir a mano o lleva
+       más de unos minutos.
+   - **9f.** *(retirada el 2026-12-09: el PM decidió pedir permiso a los
+     profesionales después de la crítica de personas; queda como registro)*
+     [feature: directorio-desde-el-chat] [viability] Mostrar los
+     teléfonos detrás del código, sin consentimiento de cada profesional,
+     no genera reclamos ni problemas legales. — owner: PM (con consulta
+     legal) *(ídem; ver `product/corrections.md`, 2026-12-09)*
+     - **Se refuta si:** un profesional reclama o una consulta legal dice
+       que hace falta consentimiento.
 
 **Estado al 2026-12-04:** las pruebas de noviembre terminaron. A2
 (planilla compartida) quedó discarded: con la planilla vacía nadie cargó y
