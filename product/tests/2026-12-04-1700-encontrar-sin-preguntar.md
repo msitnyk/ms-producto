@@ -126,14 +126,17 @@ Orden: **T1 (9b, factibilidad) → T2 (9a, valor, a diseñar después de T1).**
   día 28 (los primeros 3 días son curiosidad), y pedidos en el grupo
   respondidos con la web por alguien que no es Martín. Pasa con 15 clics o
   más entre el día 4 y el 28 y al menos 1 vecino que no es Martín manda a
-  otro a la web. Falla con menos de 5 clics en ese período.
-- **Decision rule:** continue si pasa (siguiente paso: puntajes compartidos
-  y actualización desde el chat) · change si queda en el medio (revisar
+  otro a la web. Falla con menos de 5 clics en ese período, o si ningún
+  vecino que no es Martín manda a otro a la web (alineado con la hipótesis
+  de la spec el 2026-12-10, antes de correr).
+- **Decision rule:** continue si pasa (siguiente paso: actualización desde
+  el chat y, después, puntajes compartidos) · change si queda en el medio, es decir,
+  5 a 14 clics y al menos 1 vecino que no es Martín manda a otro (revisar
   qué frena: código, rubros que faltan, teléfonos que no andan) · discard
   B1 si falla.
 - **Expected provenance:** real
-- **Next step if it passes:** versión con puntajes compartidos entre vecinos
-  y reexportación periódica del chat.
+- **Next step if it passes:** versión con reexportación periódica del chat y,
+  después, puntajes compartidos entre vecinos.
 
 ## Results
 

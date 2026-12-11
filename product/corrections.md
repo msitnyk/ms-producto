@@ -86,3 +86,15 @@
 - **AI proposed:** (crítica) pedir permiso a los profesionales antes de fijar el link; Gabriela (administradora del grupo, tertiary) condicionaba su respaldo a eso y Teófilo (profesional) pedía que le pregunten.
 - **Human decided:** pedir permiso a los 20 profesionales; mostrar sólo el teléfono de los que digan que sí; el código queda como capa extra. Revierte la decisión de la mañana (código en vez de consentimiento). La creencia 9f queda retirada.
 - **Why:** la crítica mostró que sin permiso la administradora del grupo no fijaría el link.
+
+## 2026-12-10
+
+- **Artifact:** `product/tests/2026-12-04-1700-encontrar-sin-preguntar.md`, T3, y nivel 1 de `product/exposure-plans/2026-12-09-1708-directorio-desde-el-chat.md` (antes de correr)
+- **AI proposed:** (diseño original) T3 falla sólo con menos de 5 clics; si nadie más que Martín manda a otro a la web, quedaba en change. Después la IA marcó que la hipótesis de la spec da eso por refutado y propuso alinear T3.
+- **Human decided:** T3 también falla si ningún vecino que no es Martín manda a otro a la web. El umbral para pasar no cambia.
+- **Why:** que la spec y la prueba den la misma respuesta con el mismo resultado. Límite: con ~5 pedidos por temporada puede haber pocas ocasiones para que otro vecino responda con la web, y T3 puede fallar por eso aunque haya clics.
+
+- **Artifact:** `product/exposure-plans/2026-12-09-1708-directorio-desde-el-chat.md`, niveles 2 y 3 (antes de correr)
+- **AI proposed:** (plan original) Nivel 2, puntajes compartidos; Nivel 3, lista que se actualiza desde el chat. Al revisarlo, la IA propuso invertirlos.
+- **Human decided:** invertirlos: Nivel 2, la lista que se actualiza; Nivel 3, los puntajes. Audiencias, duraciones y umbrales sin cambios. Dar de baja profesionales pasa al Nivel 2; borrar comentarios reportados queda con los puntajes, en el Nivel 3.
+- **Why:** el puntaje es opcional (T2: 3 de 8) y en T2 dos vecinos hablaron de contactos que faltaban. Además, los puntajes compartidos necesitan una base de datos que todavía no existe. Límite: los puntajes se prueban más tarde, más lejos de la temporada alta.
