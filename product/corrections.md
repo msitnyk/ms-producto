@@ -98,3 +98,11 @@
 - **AI proposed:** (plan original) Nivel 2, puntajes compartidos; Nivel 3, lista que se actualiza desde el chat. Al revisarlo, la IA propuso invertirlos.
 - **Human decided:** invertirlos: Nivel 2, la lista que se actualiza; Nivel 3, los puntajes. Audiencias, duraciones y umbrales sin cambios. Dar de baja profesionales pasa al Nivel 2; borrar comentarios reportados queda con los puntajes, en el Nivel 3.
 - **Why:** el puntaje es opcional (T2: 3 de 8) y en T2 dos vecinos hablaron de contactos que faltaban. Además, los puntajes compartidos necesitan una base de datos que todavía no existe. Límite: los puntajes se prueban más tarde, más lejos de la temporada alta.
+
+## 2026-12-11
+
+- **Artifact:** `product/exposure-plans/2026-12-09-1708-directorio-desde-el-chat.md` (los tres niveles), T3 en `product/tests/2026-12-04-1700-encontrar-sin-preguntar.md` y `hoja-de-pedidos.csv` (antes de correr)
+- **Tutor proposed:** links únicos por ficha con evento al compartir; mirar si bajan los pedidos en el chat; priorizar clics únicos; frenar el Nivel 2 también con 0 pedidos resueltos por reexportación; fecha y origen de cada profesional nuevo; vigilar que los puntajes no bajen el uso.
+- **AI proposed:** tomarlo con dos ajustes: los clics únicos se registran sin cambiar el umbral, y el Nivel 2 se frena sólo si hubo pedidos que un profesional nuevo podía resolver (si no hubo, se extiende).
+- **Human decided:** aplicar la propuesta de la IA. Los umbrales de clics no cambian.
+- **Why:** la página no registra eventos, así que los referidos se cuentan con links acortados por ficha; 15 personas distintas es más exigente que 15 clics; y con ~13 pedidos por año, 0 resueltos en 3 semanas puede ser falta de casos. Límite: falta crear los 20 links cortos y ponerlos en la web antes de fijarla.

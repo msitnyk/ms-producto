@@ -112,10 +112,12 @@ Orden: **T1 (9b, factibilidad) → T2 (9a, valor, a diseñar después de T1).**
   ver `product/corrections.md`); link acortado con estadísticas; hoja de
   pedidos. **Antes de fijar:** pedir permiso a los 20
   (`permisos.csv`, `mensaje-permiso.md`). La web tiene además "Copiar
-  link de esta ficha" (agregado el 2026-12-09, antes de correr): esos links
-  van directo a la web, no pasan por el link acortado, así que no suman
-  clics; un link de ficha pegado en el grupo por un vecino que no es Martín
-  cuenta como "manda a otro a la web".
+  link de esta ficha" (agregado el 2026-12-09, antes de correr); un link de
+  ficha pegado en el grupo por un vecino que no es Martín cuenta como
+  "manda a otro a la web". **Antes de fijar, también:** crear un link
+  acortado con contador por ficha (20, uno por profesional; destino: el
+  link de la web + `#p-{id}`, con los `id` de `plantilla.html`) y ponerlos
+  en ese botón. Hoy el botón copia el link directo, que no cuenta clics.
 - **Material:** `product/tests/materials/t3-web-fijada/` (`plantilla.html`,
   `armar.js`; `index.html` publicado en
   https://claude.ai/artifact/4SN2jeSiZWwpxBkj4F9gUi). El código no está en
@@ -128,7 +130,18 @@ Orden: **T1 (9b, factibilidad) → T2 (9a, valor, a diseñar después de T1).**
   más entre el día 4 y el 28 y al menos 1 vecino que no es Martín manda a
   otro a la web. Falla con menos de 5 clics en ese período, o si ningún
   vecino que no es Martín manda a otro a la web (alineado con la hipótesis
-  de la spec el 2026-12-10, antes de correr).
+  de la spec el 2026-12-10, antes de correr). Los clics del umbral son sólo
+  los del link fijado: quien abre una ficha que le mandaron llegó referido,
+  no abrió la web por su cuenta.
+- **Datos extra, fuera del umbral** (agregados el 2026-12-11 por el feedback
+  del tutor, antes de correr):
+  - Clics en los links de ficha, por profesional: visitas referidas.
+  - Clics únicos del link fijado, si el acortador los da. Son dispositivos,
+    no casas.
+  - Pedidos nuevos en el grupo durante las 4 semanas, contra las mismas
+    semanas de años anteriores en el chat. Si hay clics y los pedidos no
+    bajan, puede ser curiosidad y no sustitución; con ~5 pedidos por
+    temporada, la diferencia sola no alcanza para concluir.
 - **Decision rule:** continue si pasa (siguiente paso: actualización desde
   el chat y, después, puntajes compartidos) · change si queda en el medio, es decir,
   5 a 14 clics y al menos 1 vecino que no es Martín manda a otro (revisar

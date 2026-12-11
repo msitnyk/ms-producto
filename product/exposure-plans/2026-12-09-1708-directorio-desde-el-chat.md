@@ -17,14 +17,16 @@ feature: directorio-desde-el-chat
 - **Creencia:** cuando un vecino necesita un profesional, abre la web en vez de preguntar en el grupo.
 - **Audiencia:** el grupo de WhatsApp de Los Sauces (44 casas).
 - **Duración:** 4 semanas desde que se fija, en temporada alta (es T3 en `product/tests/2026-12-04-1700-encontrar-sin-preguntar.md`).
-- **Validación:** **Avanzar si:** 15 clics o más entre el día 4 y el 28, y al menos un vecino que no es Martín manda a otro a la web. **Detenerse si:** menos de 5 clics en ese período, o ningún vecino que no es Martín manda a otro a la web.
+- **Validación:** **Avanzar si:** 15 clics o más entre el día 4 y el 28, y al menos un vecino que no es Martín manda a otro a la web. **Detenerse si:** menos de 5 clics en ese período, o ningún vecino que no es Martín manda a otro a la web. Cuentan los clics del link fijado.
+- **Señales secundarias (sin umbral):** clics en los links de ficha (visitas referidas), clics únicos si el acortador los da, y pedidos nuevos en el grupo contra las mismas semanas de años anteriores.
 
 ## Nivel 2: La lista que se actualiza sola
 - **Qué se revela:** todo lo del Nivel 1, y además los profesionales que se recomiendan en el grupo aparecen en la web al reexportar el chat, marcados como "Nuevo"; los 2 o 3 administradores pueden dar de baja profesionales. Siguen sin revelarse: puntajes y comentarios compartidos.
 - **Creencia:** los vecinos siguen volviendo a la web pasado el primer mes, porque encuentran también lo que se recomendó hace poco.
 - **Audiencia:** el mismo grupo.
 - **Duración:** 3 semanas, con al menos una reexportación del chat en ese tiempo.
-- **Validación:** **Avanzar si:** al menos 10 clics en el período y al menos un pedido del grupo resuelto con un profesional que entró por la reexportación. **Detenerse si:** menos de 3 clics; fue curiosidad del primer mes y el grupo volvió a su costumbre.
+- **Validación:** **Avanzar si:** al menos 10 clics en el período y al menos un pedido del grupo resuelto con un profesional que entró por la reexportación. **Detenerse si:** menos de 3 clics (fue curiosidad del primer mes y el grupo volvió a su costumbre), o hubo pedidos de un rubro con un profesional nuevo y ninguno se resolvió con uno de ellos. **Extender si:** no hubo ningún pedido así; se suman 3 semanas una sola vez y, si tampoco aparece, se decide sólo con los clics.
+- **Cómo se atribuye:** cada profesional nuevo lleva la fecha y la reexportación en la que entró, y su propio link de ficha. Si resolvió un pedido se confirma en el chat o preguntándole al vecino: los clics no lo prueban.
 
 ## Nivel 3: Puntajes y comentarios que ven todos
 - **Qué se revela:** todo lo anterior, y además puntajes y comentarios visibles para todos los vecinos, sin el nombre de quien los deja ("Un vecino"); ordenar por mejor puntuados con datos reales; "Reportar" en cada comentario, y los administradores pueden borrar los reportados.
@@ -32,6 +34,7 @@ feature: directorio-desde-el-chat
 - **Audiencia:** el mismo grupo.
 - **Duración:** 3 semanas.
 - **Validación:** **Avanzar si:** al menos 4 casas distintas dejan un puntaje. **Detenerse si:** 1 casa o ninguna; el puntaje se saca o queda en segundo plano y la web sigue sólo como lista.
+- **Señal secundaria (sin umbral):** clics por semana contra los del Nivel 2. Si bajan, revisar si los puntajes molestan; también puede ser el fin de la temporada.
 
 ## Mecanismo de revelación
 Se recomienda **incremental**: publicar cada nivel cuando está listo, sin interruptores. Motivo: los tres niveles tienen la misma audiencia (el grupo entero) y la web es una página que se vuelve a publicar en el mismo link; ningún nivel necesita mostrar algo a una parte del barrio y no al resto. La decisión final es de quien construya la web.
