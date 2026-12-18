@@ -1,0 +1,13 @@
+id,Fuente,Fecha,Quién,Qué dijo o hizo (paráfrasis del PM; no hay frases textuales sobre la web),Parte,Tipo,Tema
+1,T2 prototipo,2026-12-07 a 2026-12-09,vecino 1,Pidió que le avisen cuando esté andando,web en general,request,F1
+2,T2 prototipo,2026-12-07 a 2026-12-09,vecino 3,Pidió que le avisen cuando esté andando,web en general,request,F1
+3,T2 prototipo,2026-12-07 a 2026-12-09,vecino 4,Pidió que le avisen cuando esté andando,web en general,request,F1
+4,T2 prototipo,2026-12-07 a 2026-12-09,vecino 7,Pidió que le avisen cuando esté andando,web en general,request,F1
+5,T2 prototipo,2026-12-07 a 2026-12-09,vecino sin número (no puntuó),Revisó si estaban sus contactos / le faltaba uno que usa; se lo pidió a Martín,contenido de la lista,request,F2
+6,T2 prototipo,2026-12-07 a 2026-12-09,vecino sin número (no puntuó),Revisó si estaban sus contactos / le faltaba uno que usa; se lo pidió a Martín,contenido de la lista,request,F2
+7,T2 prototipo,2026-12-07 a 2026-12-09,vecino 4,Tocó el nombre esperando que se abra el perfil,lista / ficha,usability,señal débil
+8,T2 prototipo,2026-12-07 a 2026-12-09,vecino sin número (no puntuó),Elogió por escrito la función de puntuar y no la usó,puntaje,praise,señal débil
+9,PM (overview 9c),2026-12-11,"""muchos vecinos"" sin conteo",No les funcionó el código largo (sauces- y seis letras),ingreso con código,usability,señal débil
+x1,T2 prototipo,2026-12-07 a 2026-12-09,vecino sin número,Dijo que después lo mira,—,fuera de alcance,—
+x2,T2 prototipo,2026-12-07 a 2026-12-09,vecino sin número,Miró la lista sin tocar nada,—,fuera de alcance,—
+x3,T2 prototipo,2026-12-07 a 2026-12-09,vecinos 1 3 4,Puntajes y comentarios sobre profesionales (contenido de la lista; no opinión sobre la web),—,fuera de alcance,—

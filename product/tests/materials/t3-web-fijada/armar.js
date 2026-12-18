@@ -24,18 +24,15 @@ const arr = html.match(/const PROS = (\[[\s\S]*?\n\]);/);
 if (!arr) throw new Error("no encontré PROS en la plantilla");
 const pros = eval(arr[1]);
 const dir = JSON.parse(fs.readFileSync(dirJson, "utf8"));
-// Permisos: sólo se incluye el teléfono de quien respondió "sí" en permisos.csv
-const permisosTxt = fs.readFileSync(path.join(here, "permisos.csv"), "utf8").replace(/^﻿/, "");
-const conPermiso = new Set(permisosTxt.trim().split(/\r?\n/).slice(1)
-  .map((l) => l.split(","))
-  .filter((c) => (c[4] || "").trim().toLowerCase().startsWith("sí"))
-  .map((c) => c[0].trim()));
+const leerCsv = (p) => fs.readFileSync(p, "utf8").replace(/^﻿/, "").trim().split(/\r?\n/).slice(1).map((l) => l.split(","));
+// Bajas: se muestra el teléfono de todos (decisión del PM, 2026-12-15), salvo los anotados en bajas.csv porque pidieron salir
+const bajasPath = path.join(here, "bajas.csv");
+const bajas = new Set(fs.existsSync(bajasPath) ? leerCsv(bajasPath).map((c) => (c[0] || "").trim()).filter(Boolean) : []);
 // Links cortos por ficha: columna 5 de links-ficha.csv (sólo https://)
 const cortos = new Map();
 const linksPath = path.join(here, "links-ficha.csv");
 if (fs.existsSync(linksPath)) {
-  fs.readFileSync(linksPath, "utf8").replace(/^﻿/, "").trim().split(/\r?\n/).slice(1).forEach((l) => {
-    const c = l.split(",");
+  leerCsv(linksPath).forEach((c) => {
     let corto = (c[4] || "").trim();
     if (!corto) return;
     if (!/^https?:\/\//.test(corto)) corto = "https://" + corto; // bit.ly a veces lo muestra sin https://
@@ -47,9 +44,9 @@ if (fs.existsSync(linksPath)) {
 const lista = pros.map((p) => {
   const d = dir.find((x) => x.nombre === ORIGEN[p.id]);
   if (!d) throw new Error("falta en el directorio: " + p.id);
-  return { ...p, tel: conPermiso.has(p.id) ? d.telefono : null, corto: cortos.get(p.id) || null };
+  return { ...p, tel: bajas.has(p.id) ? null : d.telefono || null, corto: cortos.get(p.id) || null };
 });
-console.log("Con permiso: " + lista.filter((p) => p.tel).length + " de " + lista.length);
+console.log("Con teléfono: " + lista.filter((p) => p.tel).length + " de " + lista.length + " (bajas: " + bajas.size + ")");
 console.log("Con link corto: " + lista.filter((p) => p.corto).length + " de " + lista.length);
 
 // Normaliza el código igual que la página: sin tildes, mayúsculas, espacios ni "Los" adelante

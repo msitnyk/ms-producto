@@ -127,11 +127,13 @@ Criterios de aceptación:
   para la próxima vez.
 - [ ] Si se cambia el código, quien tenía el viejo vuelve a ver la pantalla
   de ingreso.
-- [ ] Sólo se muestra el teléfono de los profesionales que dieron su
-  permiso; los demás aparecen con "Teléfono pendiente" y no tienen botón de
-  WhatsApp.
+- [ ] Se muestra el teléfono de los profesionales tal como se compartió en
+  el grupo, salvo los que pidieron salir; esos aparecen con "Teléfono
+  pendiente" y no tienen botón de WhatsApp.
+- [ ] El pie de la web dice cómo pedir la baja: "¿Sos uno de estos
+  profesionales y no querés aparecer? Avisá en el grupo y se saca."
 
-Se basa en: restricción de datos de contacto en `product/overview.md` (Ley 25.326); decisión del PM del 2026-12-09, después de la crítica de personas, de pedir permiso a los profesionales (`product/corrections.md`, `product/insights/2026-12-09-1710-critique-directorio-desde-el-chat.md`). El código queda como capa extra.
+Se basa en: restricción de datos de contacto en `product/overview.md` (Ley 25.326); decisión del PM del 2026-12-09, después de la crítica de personas, de pedir permiso a los profesionales (`product/insights/2026-12-09-1710-critique-directorio-desde-el-chat.md`), revertida por el PM el 2026-12-15: no se pide permiso a nadie, se muestran todos y se saca a quien lo pida (`product/corrections.md`). El código es la única barrera.
 
 ### Marcar que me sirvió, si quiere
 Como vecino que acaba de contratar a alguien de la lista, quiero marcar con
@@ -194,6 +196,8 @@ Probado en: `product/tests/2026-12-04-1700-encontrar-sin-preguntar.md`
 - T3 web fijada en el grupo — not run (en curso) · 9a. La web de T3 se pasó al diseño de historias el 2026-12-11, en el mismo link y antes de fijarlo; no se cambia durante las 4 semanas, para que los clics no mezclen dos webs.
 - riskiest belief not tested (declared): 9a, que la abran cuando necesitan a alguien.
 
+Métricas: `product/metrics/2026-12-15-1633-directorio-desde-el-chat.md`
+
 ## Supuestos
 - [feature: directorio-desde-el-chat] [value] Cuando un vecino necesita un profesional, abre el directorio armado desde el chat en vez de preguntar en el grupo o ir a su agenda. *(creencia 9a; T3 en curso)*
 - [feature: directorio-desde-el-chat] [feasibility] El proceso automático arma desde el chat exportado un directorio correcto sin corrección manual. *(creencia 9b; para contactos y rubros, T1 continue)*
@@ -201,4 +205,4 @@ Probado en: `product/tests/2026-12-04-1700-encontrar-sin-preguntar.md`
 - [feature: directorio-desde-el-chat] [usability] Los vecinos entran con el código del barrio sin trabarse: el código no los hace volver a preguntar en el grupo. *(creencia 9c)*
 - [feature: directorio-desde-el-chat] [value] La mayoría de los teléfonos de la lista siguen andando: al menos 16 de 20 atienden o responden. *(creencia 9d)*
 - [feature: directorio-desde-el-chat] [feasibility] Reexportar el chat cada tanto mantiene la lista al día sin que nadie cargue a mano: lo hace un administrador en pocos minutos. — owner: PM *(creencia 9e)*
-- ~~[feature: directorio-desde-el-chat] [viability] Mostrar los teléfonos detrás del código, sin consentimiento de cada profesional, no genera reclamos ni problemas legales.~~ *(creencia 9f, retirada el 2026-12-09: se pide permiso a cada profesional)*
+- [feature: directorio-desde-el-chat] [viability] Mostrar los teléfonos detrás del código, sin consentimiento de cada profesional, no genera reclamos ni problemas legales. — owner: PM (con consulta legal) *(creencia 9f, retirada el 2026-12-09 y reactivada el 2026-12-15: no se pide permiso)*

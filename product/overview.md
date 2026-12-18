@@ -57,6 +57,10 @@ Hechos con su fuente. Lo que no tiene fuente va a creencias o a hipótesis.
 
 - **Restricción:** los datos de contacto de los profesionales no son públicos
   (protección de datos personales, Ley 25.326). Esto no se negocia.
+  - 2026-12-15 (decisión del PM): en el piloto se muestran los teléfonos de
+    los 20 profesionales sin pedirles permiso, detrás del código "sauces" y
+    con baja a pedido (`bajas.csv`). Va contra esta restricción tal como está
+    escrita; el riesgo queda en la creencia 9f. Ver `product/corrections.md`.
 - **Restricción (decisión del PM, 2026-11-17, registrada el 2026-12-04):**
   Martín no es el cargador ni quien atiende los pedidos de profesionales.
   Ninguna solución puede depender de que él cargue, mantenga o responda.
@@ -216,18 +220,25 @@ Ordenadas por impacto × incertidumbre — la primera es la próxima a atacar.
        la creencia; sirve para vigilarla en T3. Con "sauces" el código es
        fácil de adivinar: protege poco, y lo que cuida los datos es el
        permiso de cada profesional.
+     - 2026-12-15: ya no se pide permiso (ver 9f); el código es la única
+       barrera, y es débil.
    - **9d.** [feature: directorio-desde-el-chat] [value] La mayoría de los
      teléfonos de la lista siguen andando: al menos 16 de 20 atienden o
      responden. *(ídem; varios se pasaron por última vez entre 2020 y
      2022)*
      - **Se refuta si:** menos de 16 de 20 atienden o responden.
+     - 2026-12-15: al no pedir permiso, los números no se verifican antes
+       de fijar el link. Se lee durante T3 (vecinos que avisan que un número
+       no anda, anotado en la hoja de pedidos); si varios fallan, T3 puede
+       fallar por eso y no por la idea.
    - **9e.** [feature: directorio-desde-el-chat] [feasibility] Reexportar
      el chat cada tanto mantiene la lista al día sin que nadie cargue a
      mano: lo hace un administrador en pocos minutos. — owner: PM *(ídem)*
      - **Se refuta si:** actualizar la lista exige corregir a mano o lleva
        más de unos minutos.
-   - **9f.** *(retirada el 2026-12-09: el PM decidió pedir permiso a los
-     profesionales después de la crítica de personas; queda como registro)*
+   - **9f.** *(retirada el 2026-12-09 al decidir pedir permiso; reactivada
+     el 2026-12-15: el PM decidió no pedir permiso a nadie y mostrar los 20
+     teléfonos, con baja a pedido)*
      [feature: directorio-desde-el-chat] [viability] Mostrar los
      teléfonos detrás del código, sin consentimiento de cada profesional,
      no genera reclamos ni problemas legales. — owner: PM (con consulta

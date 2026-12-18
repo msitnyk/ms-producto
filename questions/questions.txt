@@ -1,0 +1,61 @@
+1. ¿Cómo vas a saber si la feature funciona en el nivel 1?
+Pega las cuatro métricas tal como quedaron (alcanza con la señal y el objetivo de cada una) y la audiencia objetivo. ¿Cuál es tu umbral de activación y por qué ese? ¿Qué le cambiaste a la propuesta de la IA, o por qué la aceptaste?
+
+Ejemplo de otro contexto:
+
+[métricas pegadas]
+
+Activación: el coordinador entrante abre la nota antes de salir a ruta. La IA propuso "abre la nota"; le agregué "antes de salir a ruta", porque abrirla después no evita el error de carga.
+Retención por turno, no por semana: el cambio de turno pasa dos veces por día.
+
+RESPUESTA:
+
+Audiencia: las 44 casas del grupo de WhatsApp de Los Sauces. Leo por separado a quien busca en la web y a quien manda a otro a la web.
+
+- Acquisition: abrir la web desde el link fijado o desde el link de una ficha. Objetivo: 30% (13 de 44). Son clics únicos del acortador; es una aproximación, porque un teléfono no es una casa.
+- Activation: conseguir por la web el contacto de un profesional para algo que la casa necesitaba, ya sea encontrándolo sola o porque otro vecino la mandó a la web. Objetivo: 3 casas (7%).
+- Retention: usar la web para una segunda necesidad distinta dentro de las 4 semanas. Objetivo: 1 casa (2%). De apoyo: al menos 3 clics del link fijado en cada una de las semanas 2, 3 y 4.
+- Satisfaction: responder 4 o 5 a la pregunta por WhatsApp "Del 1 al 5, ¿qué tan bien te sirvió la web para encontrar a quién llamar?". Objetivo: 2 casas (5%).
+
+Umbral de activación: una necesidad concreta y un profesional concreto. Mirar la lista por curiosidad no cuenta, porque la hipótesis dice que abren la web cuando necesitan a alguien. Tampoco cuentan los clics de los días 1 a 3 (curiosidad del anuncio) ni lo que haga yo. El 7% parece bajo, pero sale de los pedidos reales del barrio: unos 5 en un mes de temporada alta.
+
+Qué cambié: la IA propuso no poner meta de retención en el nivel 1, porque con una necesidad por mes 4 semanas no alcanzan para ver volver a una casa. Le puse una igual (1 casa con dos necesidades, y 3 clics por semana de apoyo) para tener contra qué leer el nivel. Lo dejé registrado en corrections.md, con la aclaración de que si no se cumple dice poco. Lo demás lo acepté porque las metas salen del volumen real de pedidos y no contradicen el plan de exposición.
+
+2. ¿Qué temas aparecieron en el feedback, y cuánto confías en ellos?
+¿De dónde sacaste los comentarios y cuántos son? Pega los temas principales que encontró la skill, con cuántas veces aparece cada uno (alcanza con los tres primeros). ¿Qué sesgo tiene tu fuente? ¿Hay algún tema que la skill agrupó mal o que tú separarías?
+
+Ejemplo de otro contexto:
+
+32 reviews públicas de la app de ruteo que hoy usan los coordinadores.
+[temas pegados]
+
+Sesgo: casi todas son de 1 o 5 estrellas; los que la usan sin problemas no escriben.
+La skill juntó "no sincroniza" con "se cierra sola". Son dos problemas distintos: los separé.
+
+RESPUESTA:
+
+Fuente: lo que observé al mostrarle el prototipo a 8 vecinos en T2 (4 en persona, 4 por WhatsApp), más mi relato de que a varios no les funcionó el código largo. En total, 9 menciones sobre la web.
+
+- F1. Quieren que les avise cuando esté andando: 4 menciones (44%).
+- F2. Faltan profesionales o rubros que usan (fletes, herrería, gasista): 2 menciones (22%).
+- Señales sueltas (1 mención cada una): esperaba que se abra el perfil al tocar el nombre; elogió la función de puntuar y no la usó; el código largo no funcionaba (ya lo cambié a "sauces").
+
+Sesgo: se la mostré yo, que soy vecino, así que hay cortesía. Lo reconstruí después y tuve tres versiones de las notas. No tengo ninguna frase textual sobre la web: todo son paráfrasis mías. Además, es feedback de una versión anterior (estrellas, sin teléfonos). Confío en la dirección de los temas, no en los números.
+
+Agrupación: la skill separó bien "faltan contactos" de "miraron sin tocar". Lo segundo no es una queja: es gente que no tenía una necesidad en ese momento.
+
+3. ¿Qué métrica esperas que falle primero, y qué mejora tendrías lista?
+Con tus métricas y los temas del feedback: ¿en qué etapa del embudo esperas el primer problema cuando reveles el nivel 1, y por qué? ¿Qué mejora chica tendrías preparada para esa hipótesis, y qué métrica debería moverse si funciona? Si ejecutaste la skill opcional, agrega una línea: ¿cuál fue la métrica baja y qué hipótesis de la IA tomaste?
+
+Ejemplo de otro contexto:
+
+Espero que falle la activación: el tema más repetido es "no la leo porque llega cuando ya salí".
+Mejora: que la nota llegue al celular quince minutos antes del cambio de turno.
+Debería moverse: activación (nota abierta antes de salir a ruta).
+
+RESPUESTA:
+
+Espero que falle la activación. Llegar van a llegar, porque el link queda fijado en el grupo y el código ahora es simple. Pero con unos 5 pedidos en el mes, si el rubro que alguien pide no está entre los 20 de la lista (F2: fletes, herrería, gasista), la web no lo resuelve. Además, nadie verificó los teléfonos. Para separar las dos causas sumé a la hoja de pedidos la columna "¿El rubro pedido está en la web?".
+Mejora: sumar los rubros que faltan reexportando el chat, que es el nivel 2. Durante la prueba la web no se toca.
+Debería moverse: activación (casas que consiguen el contacto de un profesional por la web).
+No corrí /analyze-metrics: el nivel 1 todavía no se reveló.

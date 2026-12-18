@@ -106,3 +106,15 @@
 - **AI proposed:** tomarlo con dos ajustes: los clics únicos se registran sin cambiar el umbral, y el Nivel 2 se frena sólo si hubo pedidos que un profesional nuevo podía resolver (si no hubo, se extiende).
 - **Human decided:** aplicar la propuesta de la IA. Los umbrales de clics no cambian.
 - **Why:** la página no registra eventos, así que los referidos se cuentan con links acortados por ficha; 15 personas distintas es más exigente que 15 clics; y con ~13 pedidos por año, 0 resueltos en 3 semanas puede ser falta de casos. Límite: falta crear los 20 links cortos y ponerlos en la web antes de fijarla.
+
+## 2026-12-15
+
+- **Artifact:** `product/metrics/2026-12-15-1633-directorio-desde-el-chat.md`, `retention` del Nivel 1 (antes de correr)
+- **AI proposed:** sin meta de retención en el Nivel 1 (resultado `not computable` declarado de antemano): con una necesidad por mes como supuesto, 4 semanas no alcanzan para ver volver a una casa. Sólo la curva de clics por semana como referencia; la retención en serio, en el Nivel 2.
+- **Human decided:** poner meta igual: 1 casa (2%) que usa la web para dos necesidades distintas en las 4 semanas, y de apoyo, al menos 3 clics del link fijado en cada una de las semanas 2, 3 y 4.
+- **Why:** el PM quiere una meta contra la cual leer el nivel. Límite, escrito antes de ver datos: si la meta de 1 casa no se cumple dice poco (puede ser falta de necesidades, no de hábito); no frena el nivel porque el plan no tiene criterio de retención.
+
+- **Artifact:** web de T3 (`product/tests/materials/t3-web-fijada/`), spec, plan de exposición y overview (antes de fijar el link)
+- **AI proposed:** (2026-12-09, crítica de personas) pedir permiso a cada profesional y mostrar sólo el teléfono de los que digan que sí. Hoy, al revertirlo, la IA marcó el riesgo legal (Ley 25.326, restricción del overview), que el código "sauces" protege poco y que sin pedir permiso nadie verifica qué números andan (9d); propuso una vía de baja a pedido.
+- **Human decided:** no hablar con los profesionales ni pedirles nada; mostrar los 20 teléfonos que se compartieron en el grupo, con baja a pedido (`bajas.csv` y aviso en el pie de la web). Publicado como versión 5 en el mismo link. La creencia 9f vuelve a estar activa.
+- **Why:** son los profesionales que los vecinos ya compartieron en el grupo, y el PM quiere que la lista crezca con lo que aportan los vecinos, sin depender de él ni de los profesionales. Límite: el riesgo legal queda abierto (9f) y la vigencia de los números se conoce recién durante T3.

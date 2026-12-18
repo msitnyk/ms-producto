@@ -40,8 +40,8 @@ feature: directorio-desde-el-chat
 Se recomienda **incremental**: publicar cada nivel cuando está listo, sin interruptores. Motivo: los tres niveles tienen la misma audiencia (el grupo entero) y la web es una página que se vuelve a publicar en el mismo link; ningún nivel necesita mostrar algo a una parte del barrio y no al resto. La decisión final es de quien construya la web.
 
 ## Validaciones en paralelo
-- **Permiso de los profesionales (condición previa del Nivel 1):** pedir permiso a los 20 por WhatsApp antes de fijar el link; sólo se muestra el teléfono de los que dicen que sí. Decisión del PM del 2026-12-09, después de la crítica de personas.
-- **Teléfonos vigentes (creencia 9d):** el pedido de permiso sirve también para ver qué números siguen andando. Si responden menos de 16, el Nivel 1 puede fallar por eso y no por la idea.
+- **Teléfonos sin permiso (creencia 9f):** se muestran los 20 teléfonos tal como se compartieron en el grupo, sin pedir permiso, y se saca a quien lo pida (`bajas.csv`). Decisión del PM del 2026-12-15, que revierte la del 2026-12-09. Vigilar reclamos de profesionales durante el Nivel 1.
+- **Teléfonos vigentes (creencia 9d):** al no pedir permiso, nadie verifica antes qué números siguen andando. Se anota cuando un vecino avisa que un número no anda; si fallan varios, el Nivel 1 puede fallar por eso y no por la idea.
 - **Reexportación (creencia 9e):** medir cuánto tarda una reexportación de punta a punta antes del Nivel 2.
 
 ## Preguntas abiertas para el equipo de producto

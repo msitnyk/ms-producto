@@ -108,10 +108,11 @@ Orden: **T1 (9b, factibilidad) → T2 (9a, valor, a diseñar después de T1).**
 - **With whom:** el grupo de Los Sauces (44 casas).
 - **Material needed:** la web con los 20 profesionales más compartidos,
   detrás del código del barrio (datos cifrados con el código), con
-  teléfono sólo de los que dieron permiso (decisión del PM del 2026-12-09,
-  ver `product/corrections.md`); link acortado con estadísticas; hoja de
-  pedidos. **Antes de fijar:** pedir permiso a los 20
-  (`permisos.csv`, `mensaje-permiso.md`). La web tiene además "Copiar
+  el teléfono de los 20 tal como se compartió en el grupo, sin pedir
+  permiso y con baja a pedido en `bajas.csv` (decisión del PM del
+  2026-12-15, que revierte la del 2026-12-09 de pedir permiso; ver
+  `product/corrections.md`); link acortado con estadísticas; hoja de
+  pedidos. `permisos.csv` y `mensaje-permiso.md` quedan sin uso. La web tiene además "Copiar
   link de esta ficha" (agregado el 2026-12-09, antes de correr); un link de
   ficha pegado en el grupo por un vecino que no es Martín cuenta como
   "manda a otro a la web". **Antes de fijar, también:** crear un link
@@ -125,7 +126,9 @@ Orden: **T1 (9b, factibilidad) → T2 (9a, valor, a diseñar después de T1).**
   `plantilla.html` ya está en ese diseño, con el código, los permisos y los
   links cortos, y se publicó en el mismo link (versión 3, 2026-12-11). No
   cambia lo que mide T3 (que abran la web), pero la web no se cambia
-  durante las 4 semanas; sólo se rearma para sumar permisos y links cortos.
+  durante las 4 semanas; sólo se rearma para sumar links cortos o sacar a
+  un profesional que pida la baja. Versión 5 (2026-12-15): los 20 con
+  teléfono.
 - **Material:** `product/tests/materials/t3-web-fijada/` (`plantilla.html`,
   `armar.js`; `index.html` publicado en
   https://claude.ai/artifact/4SN2jeSiZWwpxBkj4F9gUi). El código no está en
