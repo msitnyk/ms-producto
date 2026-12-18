@@ -1,0 +1,71 @@
+1. ¿Qué le contaste a tu stakeholder y qué le pediste?
+¿Para quién es el update y qué tiene en juego esa persona? Pega el update tal como quedó después de corregirlo. ¿Qué decidiste al armar tu /write-update (qué lee, el largo, el tono), y por qué?
+
+Ejemplo de otro contexto:
+
+Para: el gerente de operaciones. Tiene en juego el presupuesto de la próxima temporada.
+[update pegado]
+
+Mi /write-update lee la oportunidad, la prueba y el análisis de feedback; no lee las entrevistas, al gerente no le sirven.
+Lo dejé en 200 palabras: lo lee entre reuniones.
+
+RESPUESTA:
+
+Para: el administrador externo del consorcio de Los Sauces. Tiene en juego que la página no le traiga reclamos de vecinos o profesionales, ni problemas legales al consorcio. No le pedí nada: quería contarle la idea y que empezó la prueba.
+
+# Update para el consorcio: la página de profesionales del barrio — 2026-12-18
+
+## Qué creíamos
+Que los vecinos encuentran más rápido a un profesional si los que se recomendaron en el grupo están en un solo lugar, en vez de volver a preguntar.
+
+## Qué aprendimos
+Con vecinos del barrio (datos reales):
+- Planilla compartida: de 6 vecinos invitados, 2 hicieron algún aporte y nadie la sostuvo. La descartamos.
+- Prototipo: se lo mostramos a 8 vecinos; 3 puntuaron a un profesional solos y 4 pidieron que les avisemos cuando esté. Notas tomadas después: es orientativo.
+- Hoy: 5 vecinos escribieron en el grupo; 3 preguntaron cómo sumar profesionales o rubros que faltan.
+
+## Qué decidimos
+- El 18/12 fijamos en el grupo una página con los 20 profesionales más recomendados en el chat, con el código "sauces". La prueba dura hasta el 14/1. Sigue con al menos 15 clics desde el 21/12 y algún vecino que mande a otro a la página; se frena con menos de 5 clics o si nadie la recomienda.
+- Es una iniciativa personal mía, no del consorcio. La página no habla en nombre del consorcio y cualquier reclamo me llega a mí.
+- Cambio respecto del 25/11: les dije que los contactos no serían públicos. Ahora la página muestra los teléfonos que los vecinos ya compartieron en el grupo, sin pedir permiso a cada profesional. No es pública, pero el código es simple: es el riesgo que vigilamos.
+- Baja: quien no quiera aparecer me avisa en el grupo o por privado y lo saco en el día.
+
+## Qué pedimos
+No necesitamos nada de su parte.
+
+Qué lee mi /write-update: el overview, las pruebas, la spec, el plan de exposición y los análisis de métricas y feedback. No lee entrevistas ni personas: al administrador no le sirven, y además tienen datos de vecinos.
+Largo: 250 palabras, unos dos minutos. Lo lee entre otras cosas del barrio.
+Tono: sin jerga ni nombres de pruebas, cada número con su base y su origen (real o sintético), y sin maquillar. Por eso conté el cambio respecto del update anterior, que le decía que los contactos no serían públicos.
+
+2. ¿Qué te preguntó tu stakeholder y qué hizo con tu pedido?
+Pega la primera reacción y la decisión del stakeholder (aprobar, pedir más o frenar) de la primera pasada. ¿Qué pregunta no esperabas? ¿Qué le faltaba para decidir?
+
+Ejemplo de otro contexto:
+
+[reacción y decisión pegadas: pedir más]
+
+No esperaba: "¿Cuánto nos cuesta si sale mal en la temporada alta?". No lo había pensado.
+Le faltaba: cuántos coordinadores usaron la nota en la prueba. Lo tenía en el repo, pero no en el update.
+
+RESPUESTA:
+
+Primera reacción: "Bien que me avisen, pero me frena una cosa. Hace tres semanas me escribieron que 'los contactos no son públicos', y hoy me dicen que los teléfonos se muestran sin pedir permiso. ¿Qué cambió?"
+Decisión: pedir más (ask-for-more).
+
+No esperaba: "¿Esta página es del consorcio o es una iniciativa tuya?". Para mí era obvio, pero para él es lo central: le preocupa que un reclamo termine en la administración.
+Le faltaba: quién es el responsable y quién atiende los reclamos, cómo se pide la baja y en cuánto tiempo, y por qué cambió lo de los contactos. Lo de la baja lo tenía en la web y en el repo, pero no en el update.
+
+3. ¿Qué cambiaste en el update y cambió la decisión del stakeholder?
+¿Qué cambiaste después de la primera pasada? ¿Cuál fue la decisión en la segunda? Si no cambió, ¿por qué crees que fue? Si ejecutaste la skill opcional, agrega una línea: ¿en qué no coincidían los dos stakeholders?
+
+Ejemplo de otro contexto:
+
+Agregué cuántos coordinadores usaron la nota (4 de 5) y el costo si falla en temporada alta.
+Segunda pasada: aprobar, con la condición de revisar en un mes.
+
+RESPUESTA:
+
+Agregué que es una iniciativa mía y no del consorcio, y que los reclamos me llegan a mí. También el cambio respecto del 25/11, explicado: muestro teléfonos que los vecinos ya compartieron en el grupo y el código es simple. Y la baja: me avisan en el grupo o por privado y los saco en el día.
+Segunda pasada: aprobar (approve). Se da por enterado y espera novedades al cierre.
+Le quedaron pendientes: que la página misma diga que no es del consorcio, cuándo le cuento el resultado, y quién asume lo legal.
+Usé un solo stakeholder; no corrí la versión con dos.
