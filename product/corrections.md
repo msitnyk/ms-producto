@@ -118,3 +118,10 @@
 - **AI proposed:** (2026-12-09, crítica de personas) pedir permiso a cada profesional y mostrar sólo el teléfono de los que digan que sí. Hoy, al revertirlo, la IA marcó el riesgo legal (Ley 25.326, restricción del overview), que el código "sauces" protege poco y que sin pedir permiso nadie verifica qué números andan (9d); propuso una vía de baja a pedido.
 - **Human decided:** no hablar con los profesionales ni pedirles nada; mostrar los 20 teléfonos que se compartieron en el grupo, con baja a pedido (`bajas.csv` y aviso en el pie de la web). Publicado como versión 5 en el mismo link. La creencia 9f vuelve a estar activa.
 - **Why:** son los profesionales que los vecinos ya compartieron en el grupo, y el PM quiere que la lista crezca con lo que aportan los vecinos, sin depender de él ni de los profesionales. Límite: el riesgo legal queda abierto (9f) y la vigencia de los números se conoce recién durante T3.
+
+## 2026-12-21
+
+- **Artifact:** `product/metrics/2026-12-15-1633-directorio-desde-el-chat.md`, `activation` del Nivel 1 (durante la prueba, después de ver el dato)
+- **AI proposed:** contar como activation el uso del vecino 7 de `product/data/n1-feedback.csv` ("lo use para el camión atmosferico esta semana..", Petrica), aunque cayó el domingo 20 (día 3), y aclarar que la exclusión de "los clics de los días 1 a 3" aplica a abrir la web sin necesidad, no a un uso con necesidad y profesional concretos.
+- **Human decided:** contarlo. Activation suma 1 casa ("sin preguntar").
+- **Why:** la exclusión se escribió para dejar afuera la curiosidad del anuncio; éste es un uso real (casa a punto de rebalsar, profesional concreto, contacto conseguido por la web). Límite: es una aclaración de la regla hecha después de ver el dato; los clics de los días 1 a 3 siguen sin contar para el criterio del plan.

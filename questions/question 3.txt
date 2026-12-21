@@ -1,0 +1,47 @@
+1. ¿Cómo se llama tu producto y qué es, en una línea?
+Si es interno, di para qué área o equipo es.
+
+RESPUESTA:
+Ofidi (Oficios Diversos): una web donde los vecinos del barrio Los Sauces encuentran plomeros, jardineros, atmosféricos y otros profesionales que ya se recomendaron en el grupo de WhatsApp del barrio. No es un producto interno.
+
+2. ¿Qué problema encontraste, y quién lo tiene?
+El problema, no la solución. ¿Qué señal te dijo que era real?
+
+RESPUESTA:
+Cuando un vecino necesita un profesional, el contacto casi siempre ya pasó por el grupo, pero quedó perdido en el chat junto con lo que se dijo de él. Entonces busca en el historial o en la agenda, o vuelve a preguntar, y preguntar en público a algunos les da vergüenza. Lo tienen las 44 casas, familias con casa y parque que contratan seguido.
+
+Señales de que es real:
+- 92 pedidos en el chat en 7 años y medio (13 en 2025, el 39% entre noviembre y enero).
+- En la encuesta, 13 de 15 casas contrataron a alguien en el año, y 6 de 13 consiguieron el contacto en el grupo (ninguna por Google).
+- En las entrevistas, 5 de 10 guardan los números en la agenda o buscan en el historial, y 7 de 10 se quejan de los pedidos repetidos.
+
+3. ¿Qué querías averiguar, y cómo lo hiciste?
+La creencia que más te preocupaba y lo que hiciste para probarla (entrevistas, encuesta, una prueba antes de construir). Di si fue con personas reales o un ensayo.
+
+RESPUESTA:
+Lo que más me preocupaba era si los vecinos iban a mantener la lista. Lo probé con personas reales:
+- Una planilla compartida con 6 vecinos: 2 aportaron algo y nadie la sostuvo.
+- Una prueba técnica sobre el chat real: encontró a los 41 profesionales con su rubro. Las reputaciones no salieron bien con reglas simples.
+- Un prototipo mostrado a 8 vecinos: 3 puntuaron solos. Las notas las tomé después, así que es orientativo.
+
+Ahora pruebo la creencia más riesgosa: que abran la web cuando necesitan a alguien, en vez de preguntar. Es una prueba real en el grupo, con el link fijado el 18/12, durante 4 semanas. Las críticas con personas y stakeholders fueron ensayos sintéticos.
+
+4. ¿Qué aprendiste que no sabías al comenzar?
+Algo concreto sobre tus usuarios o tu problema, no sobre el programa.
+
+RESPUESTA:
+Que la competencia no es el grupo, sino la agenda propia y el mensaje privado: pedir en el grupo es raro (menos de un pedido por mes), aunque la queja es fuerte. Y que los vecinos no cargan datos en una planilla, pero sí recomiendan solos en el chat. Cuando quieren sumar a alguien, me lo piden a mí: pasó en el prototipo, y ahora en 5 de los 10 mensajes que recibí sobre la web.
+
+5. ¿Qué decisión cambiaste por lo que aprendiste?
+Qué pensabas hacer antes y qué decidiste después. Si no cambiaste nada, cuenta qué confirmaste.
+
+RESPUESTA:
+Antes: una planilla mantenida por los vecinos, y después una web con login y calificaciones.
+Después: una lista armada automáticamente desde el chat del grupo, sin login, con un código simple, y con la reputación como algo opcional ("Me sirvió"). El valor pasó a ser encontrar rápido, no calificar.
+
+6. ¿Cuál es el próximo paso de tu producto?
+Uno, concreto. ¿Qué tiene que pasar para darlo?
+
+RESPUESTA:
+Si la prueba pasa el 14/1, sumar a la web los profesionales y rubros que faltan, reexportando el chat. Es lo que más piden los vecinos.
+Para darlo tienen que pasar dos cosas: al menos 15 clics en el link fijado entre el 21/12 y el 14/1, y al menos un vecino que, ante un pedido en el grupo, mande a otro a la web. Hoy tengo 1 casa que encontró al atmosférico por la web (puntaje 5 de 5) y ningún vecino que haya mandado a otro todavía.
